@@ -2019,4 +2019,17 @@ Donde más se notaba era justo en **Pólvora**, porque su miniatura es
 texto fino en serif sobre un color plano: una foto estirada se ve
 blanda, pero una letra estirada se ve rota. Afectaba a las diez
 tarjetas por igual.
+**170. The Carbon Case: video nuevo y se fue el cartel de "Upcoming
+release".** El video de la página del proyecto ahora es el que me
+pasaste (verifiqué que exista y que la miniatura sea la del proyecto:
+la toma aérea del claro en el bosque con el título).
+
+De paso le cambié la descripción interna del video, que decía "official
+trailer", por "project video" — es la que leen los lectores de pantalla,
+y como no sé si el video nuevo es el tráiler o la pieza completa, dejé
+la neutral que usan los demás proyectos. Si es el tráiler, decime y la
+vuelvo a poner.
+
+El cartel de "Upcoming release" que queda es el de **Lumia**, que no se
+tocó.
 
