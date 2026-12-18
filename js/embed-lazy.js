@@ -44,9 +44,37 @@
 
     var img = document.createElement("img");
     img.className = "embed__facade-img";
-    img.src = "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
     img.alt = "";
     img.loading = "lazy";
+
+    /* QUE MINIATURA SE PIDE. Antes se pedia "hqdefault", que suena a alta
+       calidad pero mide 480x360 y es 4:3. La caja del video es 16/9 y mide
+       unos 650px de ancho en escritorio, asi que el navegador tenia que
+       AGRANDAR esa imagen y ademas recortarle arriba y abajo para que
+       entrara en la forma: de ahi que se vieran pixeladas.
+
+       "maxresdefault" mide 1280x720 y ya viene en 16/9, asi que entra
+       justa y se achica en vez de agrandarse. No todos los videos la
+       tienen (YouTube solo la genera si el original era de alta
+       resolucion: hoy la tienen once de los doce del sitio), asi que si
+       no esta se baja un escalon por vez: "sddefault" (640x480, que a lo
+       ancho ya alcanza) y recien al final la vieja de 480. Falla de dos
+       maneras distintas segun el video -- con un error de carga, o
+       devolviendo una imagen gris de 120x90 -- y por eso se controlan las
+       dos. */
+    var calidades = ["maxresdefault", "sddefault", "hqdefault"];
+    var cual = 0;
+    var bajarUnEscalon = function () {
+      cual += 1;
+      if (cual >= calidades.length) return;
+      img.src = "https://i.ytimg.com/vi/" + videoId + "/" + calidades[cual] + ".jpg";
+    };
+    img.addEventListener("error", bajarUnEscalon);
+    img.addEventListener("load", function () {
+      if (img.naturalWidth <= 320) bajarUnEscalon();
+    });
+    img.src = "https://i.ytimg.com/vi/" + videoId + "/" + calidades[0] + ".jpg";
+
     facade.appendChild(img);
 
     var play = document.createElement("span");

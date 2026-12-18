@@ -97,8 +97,26 @@
 
     document.dispatchEvent(new CustomEvent("page:change", { detail: { id: next.id, page: next } }));
 
-    /* Vuelve a preparar las animaciones de entrada de la pagina que se muestra */
-    observeReveals(next);
+    /* Vuelve a preparar las animaciones de entrada de la pagina que se
+       muestra -- salvo saltando de un proyecto a otro, que no cuenta como
+       cambiar de pagina (ver hopBetweenProjects mas arriba).
+
+       Ahi arriba ya se habia sacado el fade de la SECCION entera, pero
+       faltaba este: cada bloque de adentro (.reveal) tiene ademas su
+       propia animacion de entrada, y se dispara la primera vez que ese
+       proyecto se ve en la visita. Resultado: el mismo boton "Next" se
+       sentia instantaneo o no segun que proyectos hubieras mirado antes
+       -- instantaneo al volver a uno ya visto, y con medio segundo de
+       fade al llegar a uno nuevo. Dandolos por mostrados de una, el salto
+       es siempre igual. La primera entrada desde una tarjeta del inicio
+       conserva su animacion, que es cuando si se quiere. */
+    if (hopBetweenProjects) {
+      next.querySelectorAll(".reveal:not(.is-visible)").forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+    } else {
+      observeReveals(next);
+    }
 
     if (isFirstLoad && !scrollTargetId) return;
 

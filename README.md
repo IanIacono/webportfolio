@@ -2054,4 +2054,36 @@ esa imagen como portada del reproductor, así que habría quedado un
 rectángulo negro con el botón de play). Para cuando terminé los cambios
 ya estaba generada. Si subís un video y lo mandás en el mismo momento,
 puede pasar eso y se arregla solo en un rato.
+**172. Las miniaturas de YouTube ya no se ven pixeladas.** El sitio le
+pedía a YouTube la imagen llamada "hqdefault", que suena a alta calidad
+pero mide **480x360 y es 4:3**. La caja del video es 16/9 y mide unos
+**650px** de ancho en computadora, así que el navegador tenía que
+**agrandar** esa imagen y encima recortarle arriba y abajo para que
+entrara en la forma. De ahí la pixelación.
+
+Ahora pide "maxresdefault", que mide **1280x720 y ya viene en 16/9**:
+entra justa y se achica en vez de agrandarse. No todos los videos la
+tienen (YouTube solo la genera si el original era de alta resolución),
+así que si falta baja un escalón por vez — primero a 640x480, y recién
+al final a la de antes. De los doce videos del sitio, once usan la
+grande; el segundo de Rèport, que no la tiene, usa la de 640, que a lo
+ancho ya alcanza.
+
+**173. El salto entre proyectos con los botones Next/Back ahora es
+siempre instantáneo.** Había un fundido de medio segundo que aparecía
+"a veces", y el "a veces" tenía una explicación: cada bloque de una
+página tiene su propia animación de entrada, y se dispara **la primera
+vez que ese proyecto se ve en la visita**. O sea que el mismo botón se
+sentía instantáneo al volver a un proyecto ya visto, y con fundido al
+llegar a uno nuevo — por eso parecía cosa de un proyecto en particular.
+
+Ya existía código para que saltar de un proyecto a otro no se sintiera
+como cambiar de página, pero solo apagaba el fundido de la sección
+entera, no el de cada bloque de adentro. Ahora apaga los dos. Medido:
+las diez transiciones de una vuelta completa, todas instantáneas desde
+la primera.
+
+Lo que **sí** conserva su animación es entrar a un proyecto desde una
+tarjeta del inicio, que es cuando se quiere que se note el cambio de
+pantalla.
 
