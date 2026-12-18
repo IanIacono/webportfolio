@@ -2032,4 +2032,26 @@ vuelvo a poner.
 
 El cartel de "Upcoming release" que queda es el de **Lumia**, que no se
 tocó.
+**171. The Carbon Case suma un segundo video, y Lumia cambia el suyo.**
+
+En **The Carbon Case**, abajo del que ya estaba, va el de la parte de
+motion graphics, con un mini título encima que aclara qué es: "SOUND
+DESIGN — MOTION GRAPHICS" (en castellano, "DISEÑO SONORO — MOTION
+GRAPHICS"). Es un estilo nuevo, `.project__media-label`, que funciona
+como espejo del pie de foto que ya existía: aquel se pega por abajo al
+video que tiene encima, este se pega por arriba al que tiene debajo, para
+que se vea a cuál de los dos pertenece.
+
+De paso le puse al primer video la descripción interna "full film" en vez
+de "project video" — pregunté por el título real del video en YouTube y
+es "The Carbon Case | Full Film", así que ahora dice lo que es.
+
+En **Lumia**, el video quedó reemplazado por el nuevo.
+
+Un detalle del camino: cuando fui a verificar que el video de Lumia
+existiera, YouTube todavía no había generado su miniatura (el sitio usa
+esa imagen como portada del reproductor, así que habría quedado un
+rectángulo negro con el botón de play). Para cuando terminé los cambios
+ya estaba generada. Si subís un video y lo mandás en el mismo momento,
+puede pasar eso y se arregla solo en un rato.
 

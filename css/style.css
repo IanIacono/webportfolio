@@ -1464,6 +1464,17 @@ p { text-wrap: pretty; }
   margin-top: calc(var(--sp-2) - var(--sp-5));
 }
 
+/* Mini titulo ARRIBA de un video, para cuando un proyecto tiene dos y hay
+   que aclarar que es cada uno (hoy el segundo de The Carbon Case). Es el
+   espejo de .project__credit de aca arriba: aquel es el pie del video que
+   tiene encima y se le pega por abajo; este es el titulo del video que
+   tiene debajo y se le pega por arriba -- mismo descuento de 16px sobre el
+   gap de 24 que separa un video de otro, para que quede claro a cual de
+   los dos pertenece. */
+.project__media-label {
+  margin-bottom: calc(var(--sp-2) - var(--sp-5));
+}
+
 /* Marco 16:9 para los videos incrustados */
 .embed {
   position: relative;
