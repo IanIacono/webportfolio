@@ -386,6 +386,11 @@
     document.addEventListener("page:change", function (e) {
       if (e.detail.page.contains(portfolioTabs)) positionThumb(activeTab, true);
     });
+
+    /* Al pasar a castellano "Sound" se convierte en "Sonido", que es mas
+       ancho: sin esto la bolita se queda del largo de la palabra vieja y
+       deja el texto asomando por fuera. */
+    document.addEventListener("lang:change", function () { positionThumb(activeTab, true); });
   }
 
 
@@ -1137,6 +1142,14 @@
        entra y el pie se va abajo del borde -- medido, 25px exactos en
        768, 900 y 1080 de alto. */
     if (typeof setFooterHeightVar === "function") setFooterHeightVar();
+
+    /* Hay cosas que se calculan a partir del ANCHO de un texto y que, al
+       cambiar el texto, quedan midiendo lo de antes. Hoy la bolita blanca
+       del selector Sound/Audiovisual (ver punto 4): "Sonido" es mas ancho
+       que "Sound". Se avisa por evento en vez de llamar a cada uno desde
+       aca, para no tener que acordarse de esta linea cada vez que se
+       agregue algo asi. */
+    document.dispatchEvent(new CustomEvent("lang:change", { detail: { lang: siteLang } }));
   }
 
   /* Arma una pastilla ESP/ENG. La pastilla ENTERA es el control, no cada

@@ -2086,4 +2086,26 @@ la primera.
 Lo que **sí** conserva su animación es entrar a un proyecto desde una
 tarjeta del inicio, que es cuando se quiere que se note el cambio de
 pantalla.
+**174. El switch Sound/Audiovisual ahora dice "Sonido" en castellano.**
+Se me había escapado cuando traduje el resto del sitio (punto 165):
+quedaron sin su traducción los dos botones del selector. "Audiovisual"
+no la necesita porque se escribe igual en los dos idiomas, pero "Sound"
+sí.
+
+Venía con un detalle escondido: la **bolita blanca** que marca la
+pestaña elegida se dibuja midiendo el ancho del texto, y "Sonido" es más
+ancho que "Sound". Si solo cambiaba la palabra, la bolita se quedaba del
+largo de la anterior y el texto asomaba por fuera. Ahora el cambio de
+idioma avisa por un evento y la bolita se vuelve a medir sola. Medido:
+botón 92px y bolita 92px en inglés, 96 y 96 en castellano.
+
+De paso hice un barrido de todo lo que se ve en pantalla con el sitio en
+castellano, para ver si quedaba algún otro resto en inglés. No queda
+ninguno. Lo único que no cambia, y a propósito, es:
+
+- Los **nombres propios**: tu nombre, los títulos de los proyectos,
+  "Instagram".
+- **"Audiovisual"** y **"Email"**, que se escriben igual.
+- **"Showreel"**, que dejé como está porque es el término que se usa en
+  el rubro también en castellano. Si lo preferís como "Reel", decime.
 
