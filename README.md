@@ -2391,3 +2391,27 @@ Se quedaba marcado con la animación de entrada y la repetía cada vez que
 volvías a pasar por él con las flechas. Ahora la marca se saca al salir.
 Probado entrando por Carbon Case y por DDP, dando dos vueltas y media a
 los proyectos: ningún fundido.
+
+**185. En celular, al subir la barra apenas carga la página, ahora suena al
+soltar.**
+Eran dos cosas juntas:
+
+- **El reel arranca casi mudo.** Los primeros 2,3 segundos son la placa con
+  tu nombre y el punto de "10⁻³⁵ segundos", sin sonido o muy bajito. Subías
+  la barra justo ahí y no había nada para escuchar. Ahora, **solo en
+  celular**, si prendés el sonido en ese tramo el reel salta a los 2,2s,
+  justo antes del golpe. Si lo dejás sin sonido, o ya lo tenías prendido
+  cuando el reel da la vuelta, la placa se ve entera. No se tocó el video ni
+  el audio.
+- **El sitio activaba el sonido al apoyar el dedo**, y iOS solo lo permite
+  al soltarlo (quitarle el "mudo" a un video antes de tiempo lo pausa).
+  Ahora, la primera vez, espera a que sueltes; desde ahí el volumen sigue al
+  dedo mientras arrastrás.
+
+Probado programando en el navegador de prueba las reglas de iPhone, que
+Chrome no tiene: con la versión anterior el video se pausaba y no sonaba;
+con esta, el golpe se escucha unos **150ms** después de soltar. Con mouse no
+cambió nada. **Falta confirmarlo en un iPhone de verdad.**
+
+El tramo mudo está anotado en `index.html` (`data-salto-sonido="2.2"`): si
+cambiás el reel, hay que medirlo de nuevo o borrarlo.

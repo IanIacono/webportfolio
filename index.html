@@ -213,7 +213,13 @@
 
         <div class="hero__frame">
           <div class="player" data-hero-main>
+            <!-- data-salto-sonido: el reel arranca casi mudo (la placa con tu
+                 nombre) y el primer golpe de sonido entra a los 2,3s. En
+                 celular, si alguien prende el sonido antes de ese punto, el
+                 reel salta ahi para que se escuche al toque. Si cambias el
+                 reel, medilo de nuevo o borra el atributo. -->
             <video class="hero__video" data-src="assets/video/reel.mp4" preload="none" loop playsinline muted
+                   data-salto-sonido="2.2"
                    width="1280" height="720"
                    aria-label="Sound design demo reel by Ian Iacono"></video>
 

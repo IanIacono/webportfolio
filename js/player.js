@@ -403,37 +403,68 @@
     focused = null;
   }
 
+  /* true mientras el sonido esta apagado: sirve para reconocer el momento
+     en que se lo PRENDE. */
+  var estabaCallado = true;
+
+  /* En celular, el reel arranca con una placa casi muda. Si justo se
+     prende el sonido ahi, parece que no anda -- se movio la barra y no se
+     escucha nada por dos segundos. Se salta al punto donde entra el sonido
+     (ver data-salto-sonido en index.html). */
+  function saltarSilencioInicial(video) {
+    if (!isTouch || !video || video !== hero) return;
+    var hasta = parseFloat(video.getAttribute("data-salto-sonido")) || 0;
+    if (video.currentTime < hasta) {
+      try { video.currentTime = hasta; } catch (e) { /* todavia no cargo */ }
+    }
+  }
+
   if (window.AudioBus) {
     window.AudioBus.subscribe(function (state) {
+      if (!state || state.muted) {
+        estabaCallado = true;
+        if (focused) applyAudio(focused, true);
+        return;
+      }
+
+      /* EL DEDO TODAVIA ESTA APOYADO y el video no esta enchufado: no se
+         toca nada. Quitarle el "muted" a un video fuera de un gesto valido
+         hace que iOS lo PAUSE, y apoyar el dedo no es un gesto valido --
+         soltarlo si. audio.js vuelve a avisar al soltar.
+         Una vez enchufado esto no corre mas: el sonido sigue al dedo. */
+      if (window.AudioBus.holding && focused && !(gains && gains.get(focused))) return;
+
       /* Prender el sonido es un click de verdad, que es lo que el
          navegador pide para dejar arrancar el motor de audio. */
-      if (state && !state.muted) {
-        resumeCtx();
-        /* Y es tambien el momento de enchufar el video que esta sonando
-           al grafo de audio, si todavia no lo estaba -- en la practica,
-           el reel (las tarjetas ya se enchufan solas en startPreview).
+      resumeCtx();
+      /* Y es tambien el momento de enchufar el video que esta sonando
+         al grafo de audio, si todavia no lo estaba -- en la practica,
+         el reel (las tarjetas ya se enchufan solas en startPreview).
 
-           Dos motivos. El primero es iOS: ahi el ".volume" de un <video>
-           es de solo lectura, el sistema lo ignora, y el volumen lo
-           maneja el usuario con los botones del telefono. O sea que en
-           iPhone la barra de volumen no podia funcionar mientras el
-           sonido saliera por el elemento: solo andaba mutear y
-           desmutear. Por el grafo si funciona, porque ahi el volumen lo
-           decide una ganancia de Web Audio y no el elemento.
+         Dos motivos. El primero es iOS: ahi el ".volume" de un <video>
+         es de solo lectura, el sistema lo ignora, y el volumen lo
+         maneja el usuario con los botones del telefono. O sea que en
+         iPhone la barra de volumen no podia funcionar mientras el
+         sonido saliera por el elemento: solo andaba mutear y
+         desmutear. Por el grafo si funciona, porque ahi el volumen lo
+         decide una ganancia de Web Audio y no el elemento.
 
-           El segundo es que arrastrar la barra deja de escribirle
-           propiedades al <video> decenas de veces por segundo (que es lo
-           que lo hacia trabar) y pasa a programar rampas de ganancia,
-           que no tocan el elemento para nada.
+         El segundo es que arrastrar la barra deja de escribirle
+         propiedades al <video> decenas de veces por segundo (que es lo
+         que lo hacia trabar) y pasa a programar rampas de ganancia,
+         que no tocan el elemento para nada.
 
-           Va aca y no antes a proposito: enchufar al grafo necesita que
-           el motor de audio pueda arrancar, y eso el navegador solo lo
-           permite dentro de un gesto del usuario. Prender el sonido lo
-           es. Si fallara, gainFor devuelve null y applyAudio sigue por
-           el camino de siempre. */
-        if (focused && gains && !gains.has(focused)) gainFor(focused);
+         Va aca y no antes a proposito: enchufar al grafo necesita que
+         el motor de audio pueda arrancar, y eso el navegador solo lo
+         permite dentro de un gesto del usuario. Prender el sonido lo
+         es. Si fallara, gainFor devuelve null y applyAudio sigue por
+         el camino de siempre. */
+      if (focused && gains && !gains.has(focused)) gainFor(focused);
+      if (focused) {
+        if (estabaCallado) saltarSilencioInicial(focused);
+        estabaCallado = false;
+        applyAudio(focused, true);
       }
-      if (focused) applyAudio(focused, true);
     });
   }
 

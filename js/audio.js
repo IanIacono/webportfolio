@@ -44,6 +44,11 @@
 
   var listeners = [];
 
+  /* true mientras hay un DEDO apoyado en una barra (con mouse no cuenta).
+     player.js lo mira porque iOS solo deja activar el sonido de un video
+     cuando el dedo se SUELTA; ver ahi. */
+  var holding = false;
+
   /* Guardar el volumen elegido, pero con freno.
 
      localStorage.setItem es sincronico: frena todo lo demas hasta que
@@ -97,6 +102,7 @@
   window.AudioBus = {
     get muted() { return state.muted; },
     get volume() { return state.volume; },
+    get holding() { return holding; },
     setMuted: function (value) {
       state.muted = !!value;
       /* Si te habias quedado en 0 arrastrando la barra, al reactivar el
@@ -168,6 +174,7 @@
       /* Para que la barra del reel no se cierre a mitad de un arrastre
          aunque el mouse se vaya afuera (ver css/style.css). */
       slider.classList.add("is-dragging");
+      if (e.pointerType !== "mouse") holding = true;
       desdeElDedo(e);
       /* Corta el comportamiento nativo (que es el que no sirve en iPhone)
          y de paso evita que al tocar quede el recuadro de seleccion. */
@@ -182,34 +189,37 @@
       e.preventDefault();
     });
 
+    /* EL FINAL DEL GESTO.
+
+       Con mouse alcanza con "pointerup". Con el dedo NO: para iOS el gesto
+       que habilita el sonido es el "touchend" (o el "click"), y el
+       "pointerup" llega antes. Por eso con el dedo se espera al touchend
+       para dar el gesto por terminado y volver a avisar el estado, que es
+       cuando player.js enchufa el video y arranca a sonar.
+
+       Si el gesto se cancela (el sistema se queda con el dedo), no se
+       avisa nada: no hubo un gesto valido y lo hara el proximo toque. */
+    var terminar = function () {
+      holding = false;
+      notify();
+    };
     var soltar = function (e) {
       try { slider.releasePointerCapture(e.pointerId); } catch (err) {}
-      /* Y se vuelve a avisar el estado al soltar, aunque no haya
-         cambiado nada.
-
-         Es por iOS. Safari solo habilita el audio de una pagina dentro
-         de un gesto de la persona, pero no cualquiera: el que cuenta es
-         SOLTAR (touchend / click), no apoyar el dedo. Y el arrastre de
-         esta barra arranca al apoyar, asi que el motor de audio se
-         intentaba prender en el momento equivocado: quedaba dormido, y
-         el primer arrastre despues de cargar la pagina no sonaba. Recien
-         al segundo —ya con un toque completo encima— aparecia el sonido.
-
-         Por eso se vuelve a avisar al final del gesto. Y se escuchan
-         los tres finales posibles, porque no ocurren todos ni en el
-         mismo orden: "pointerup" llega ANTES que "touchend", asi que
-         por si solo seguiria siendo demasiado temprano para Safari.
-         Para todo lo demas esto es inofensivo: repetir el mismo estado
-         no cambia nada. */
-      notify();
     };
     slider.addEventListener("lostpointercapture", function () {
       slider.classList.remove("is-dragging");
     });
-    slider.addEventListener("pointerup", soltar);
-    slider.addEventListener("pointercancel", soltar);
-    slider.addEventListener("touchend", function () { notify(); });
-    slider.addEventListener("click", function () { notify(); });
+    slider.addEventListener("pointerup", function (e) {
+      soltar(e);
+      if (e.pointerType === "mouse") terminar();
+    });
+    slider.addEventListener("pointercancel", function (e) {
+      soltar(e);
+      holding = false;
+    });
+    slider.addEventListener("touchend", terminar);
+    slider.addEventListener("touchcancel", function () { holding = false; });
+    slider.addEventListener("click", terminar);
   });
 
   paint();
