@@ -914,6 +914,27 @@ p { text-wrap: pretty; }
 /* La bolita se centra sola sobre el riel: (alto del riel - alto de la
    bolita) / 2, o sea (9 - 16) / 2. */
 .audio-control--hero .audio-control__level::-webkit-slider-thumb { margin-top: -3.5px; }
+/* IPHONE, ANTES DEL PRIMER TOQUE: solo el boton, centrado (la clase la
+   pone js/audio.js). Al tocarlo, la barra crece desde cero y, como la
+   fila esta centrada, el boton se corre solo hacia la izquierda hasta su
+   lugar de siempre. */
+.audio-control--hero { transition: gap 450ms var(--ease); }
+.audio-control--hero .audio-control__level {
+  min-width: 0;
+  transition: width 450ms var(--ease), opacity 300ms ease 150ms;
+}
+.audio-control--hero.is-solo-boton { gap: 0; transition: none; }
+.audio-control--hero.is-solo-boton .audio-control__level {
+  width: 0;
+  margin-inline: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .audio-control--hero,
+  .audio-control--hero .audio-control__level { transition: none; }
+}
 
 
 /* ==========================================================================

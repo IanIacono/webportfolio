@@ -2460,3 +2460,14 @@ Sobre el arrastre: se sumó un segundo intento de despertar el audio al
 levantar el dedo, pero según un problema de Safari reportado y sin
 resolver (WebKit 212117), iOS no permite activar sonido con un arrastre,
 solo con un toque. **Sin probar en un iPhone de verdad.**
+
+**189. En iPhone, primero solo el botón de sonido; la barra aparece al tocarlo.**
+iOS no deja prender sonido arrastrando, solo con un toque. Ahora, al
+entrar, debajo del reel se ve **solo el botón, en el centro**. Al tocarlo
+suena, el botón se corre a la izquierda y aparece la barra, igual que
+antes. Aunque después se silencie, la barra queda. Al recargar, vuelve a
+empezar con el botón solo.
+
+Solo en iPhone (y iPad en vertical). Android y compu no cambian. Probado
+en el navegador de prueba haciéndose pasar por iPhone, a 320, 390 y 430 de
+ancho; **falta confirmarlo en un iPhone de verdad.**

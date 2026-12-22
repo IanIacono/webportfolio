@@ -44,6 +44,20 @@
 
   var listeners = [];
 
+  /* EN IPHONE, PRIMERO SOLO EL BOTON.
+
+     iOS deja prender el sonido con un toque, pero no con un arrastre: si
+     lo primero que hacia la persona era mover la barra, no sonaba. Asi
+     que al entrar se ve solo el boton, en el centro; al tocarlo se corre
+     a su lugar y aparece la barra (ver ".is-solo-boton" en
+     css/style.css). */
+  var soloBoton = null;
+  if (/iP(hone|ad|od)/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    soloBoton = document.querySelector(".audio-control--hero");
+    if (soloBoton) soloBoton.classList.add("is-solo-boton");
+  }
+
   /* Guardar el volumen elegido, pero con freno.
 
      localStorage.setItem es sincronico: frena todo lo demas hasta que
@@ -67,6 +81,11 @@
   }
 
   function paint() {
+    /* Apenas hay sonido, la barra aparece y ya no se vuelve a esconder. */
+    if (soloBoton && !state.muted) {
+      soloBoton.classList.remove("is-solo-boton");
+      soloBoton = null;
+    }
     toggles.forEach(function (toggle) {
       toggle.setAttribute("aria-pressed", String(!state.muted));
       toggle.setAttribute("aria-label", state.muted ? "Turn on site sound" : "Mute site sound");
