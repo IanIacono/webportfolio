@@ -1851,27 +1851,6 @@ p { text-wrap: pretty; }
     font-size: var(--fs-2xs);
   }
 
-  /* "Toca el boton para escuchar": flota arriba de la barra, sobre el
-     borde difuminado del reel, sin empujar nada. */
-  .hero__audio-row { position: relative; }
-  .hero__audio-hint {
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 3;
-    white-space: nowrap;
-    padding: 0.3em 0.9em;
-    border: 1px solid var(--c-accent);
-    border-radius: var(--r-full);
-    background: rgba(10,9,16,.9);
-    font-size: var(--fs-2xs);
-    color: var(--c-text);
-    pointer-events: none;
-    visibility: hidden;
-  }
-  .audio-pendiente .hero__audio-hint { visibility: visible; }
-
   /* EN EL INICIO: debajo de la barra de volumen, apenas mas grande que
      los de los proyectos. */
   .hero__lang-row {

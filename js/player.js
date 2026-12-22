@@ -20,26 +20,6 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var isTouch = window.matchMedia("(hover: none)").matches;
 
-  /* EN IPHONE Y IPAD EL SONIDO DEL REEL SALE DEL PROPIO VIDEO.
-
-     Ahi el volumen de un <video> no se puede cambiar desde la pagina (lo
-     manejan los botones del telefono). Antes, para que la barra regulara
-     igual, el sonido se desviaba por el motor de audio del navegador (Web
-     Audio). En Safari ese desvio es fragil: el video podia trabarse o
-     quedar sin sonido. Asi que en iOS no se desvia nada: la barra prende
-     (arriba de cero) y apaga (en cero), y el volumen fino es el de los
-     botones del telefono. */
-  var volumenBloqueado = (function () {
-    var ios = /iP(hone|ad|od)/.test(navigator.userAgent) ||
-      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    if (ios) return true;
-    try {
-      var v = document.createElement("video");
-      v.volume = 0.5;
-      return v.volume === 1;
-    } catch (e) { return false; }
-  })();
-
   function formatTime(seconds) {
     if (!isFinite(seconds) || seconds < 0) seconds = 0;
     var m = Math.floor(seconds / 60);
@@ -406,37 +386,8 @@
        (decenas por segundo mientras se arrastra), y reasignarle .muted a
        un video que ya esta reproduciendo lo hace revisar su cadena de
        audio al pedo. */
-    if (video.muted !== !on) {
-      video.muted = !on;
-      if (on && volumenBloqueado) confirmarSonido(video);
-    }
-    if (bus && !volumenBloqueado) setLevel(video, bus.volume);
-  }
-
-  /* iOS solo deja prender el sonido con un TOQUE. Soltar el dedo despues
-     de arrastrar no cuenta, y si igual se le saca el "muted" al video, lo
-     PAUSA. Asi que se comprueba: si no lo acepto, el video vuelve a mudo y
-     sigue andando, y se le pide a la persona un toque. Nunca se queda
-     trabado. */
-  function confirmarSonido(video) {
-    var volverAMudo = function () {
-      if (video.muted) return;
-      video.muted = true;
-      var p = video.play();
-      if (p && p.catch) p.catch(function () {});
-      if (window.AudioBus) window.AudioBus.esperarToque();
-    };
-    var intento = video.play();
-    if (!intento || !intento.then) return;
-    intento.then(function () {
-      if (focused === video) saltarSilencioInicial(video);
-      /* Por las dudas de que la pausa llegue un instante despues. */
-      setTimeout(function () {
-        if (focused === video && video.paused) volverAMudo();
-      }, 300);
-    }).catch(function (error) {
-      if (!error || error.name !== "AbortError") volverAMudo();
-    });
+    if (video.muted !== !on) video.muted = !on;
+    if (bus) setLevel(video, bus.volume);
   }
 
   function focusVideo(video) {
@@ -452,71 +403,37 @@
     focused = null;
   }
 
-  /* true mientras el sonido esta apagado: sirve para reconocer el momento
-     en que se lo PRENDE. */
-  var estabaCallado = true;
-
-  /* En celular, el reel arranca con una placa casi muda. Si justo se
-     prende el sonido ahi, parece que no anda -- se movio la barra y no se
-     escucha nada por dos segundos. Se salta al punto donde entra el sonido
-     (ver data-salto-sonido en index.html). */
-  function saltarSilencioInicial(video) {
-    if (!isTouch || !video || video !== hero) return;
-    var hasta = parseFloat(video.getAttribute("data-salto-sonido")) || 0;
-    if (video.currentTime < hasta) {
-      try { video.currentTime = hasta; } catch (e) { /* todavia no cargo */ }
-    }
-  }
-
   if (window.AudioBus) {
     window.AudioBus.subscribe(function (state) {
-      if (!state || state.muted) {
-        estabaCallado = true;
-        if (focused) applyAudio(focused, true);
-        return;
-      }
-
-      /* EL DEDO TODAVIA ESTA APOYADO y el video no esta enchufado: no se
-         toca nada. Quitarle el "muted" a un video fuera de un gesto valido
-         hace que iOS lo PAUSE, y apoyar el dedo no es un gesto valido --
-         soltarlo si. audio.js vuelve a avisar al soltar.
-         Una vez enchufado esto no corre mas: el sonido sigue al dedo. */
-      if (window.AudioBus.holding && focused && focused.muted &&
-          !(gains && gains.get(focused))) return;
-
       /* Prender el sonido es un click de verdad, que es lo que el
          navegador pide para dejar arrancar el motor de audio. */
-      resumeCtx();
-      /* Y es tambien el momento de enchufar el video que esta sonando
-         al grafo de audio, si todavia no lo estaba -- en la practica,
-         el reel (las tarjetas ya se enchufan solas en startPreview).
+      if (state && !state.muted) {
+        resumeCtx();
+        /* Y es tambien el momento de enchufar el video que esta sonando
+           al grafo de audio, si todavia no lo estaba -- en la practica,
+           el reel (las tarjetas ya se enchufan solas en startPreview).
 
-         Dos motivos. El primero es iOS: ahi el ".volume" de un <video>
-         es de solo lectura, el sistema lo ignora, y el volumen lo
-         maneja el usuario con los botones del telefono. O sea que en
-         iPhone la barra de volumen no podia funcionar mientras el
-         sonido saliera por el elemento: solo andaba mutear y
-         desmutear. Por el grafo si funciona, porque ahi el volumen lo
-         decide una ganancia de Web Audio y no el elemento.
+           Dos motivos. El primero es iOS: ahi el ".volume" de un <video>
+           es de solo lectura, el sistema lo ignora, y el volumen lo
+           maneja el usuario con los botones del telefono. O sea que en
+           iPhone la barra de volumen no podia funcionar mientras el
+           sonido saliera por el elemento: solo andaba mutear y
+           desmutear. Por el grafo si funciona, porque ahi el volumen lo
+           decide una ganancia de Web Audio y no el elemento.
 
-         El segundo es que arrastrar la barra deja de escribirle
-         propiedades al <video> decenas de veces por segundo (que es lo
-         que lo hacia trabar) y pasa a programar rampas de ganancia,
-         que no tocan el elemento para nada.
+           El segundo es que arrastrar la barra deja de escribirle
+           propiedades al <video> decenas de veces por segundo (que es lo
+           que lo hacia trabar) y pasa a programar rampas de ganancia,
+           que no tocan el elemento para nada.
 
-         Va aca y no antes a proposito: enchufar al grafo necesita que
-         el motor de audio pueda arrancar, y eso el navegador solo lo
-         permite dentro de un gesto del usuario. Prender el sonido lo
-         es. Si fallara, gainFor devuelve null y applyAudio sigue por
-         el camino de siempre. */
-      if (focused && gains && !gains.has(focused) && !volumenBloqueado) gainFor(focused);
-      if (focused) {
-        /* En iOS el salto se hace despues de confirmar que el sonido
-           arranco (ver confirmarSonido). */
-        if (estabaCallado && !volumenBloqueado) saltarSilencioInicial(focused);
-        estabaCallado = false;
-        applyAudio(focused, true);
+           Va aca y no antes a proposito: enchufar al grafo necesita que
+           el motor de audio pueda arrancar, y eso el navegador solo lo
+           permite dentro de un gesto del usuario. Prender el sonido lo
+           es. Si fallara, gainFor devuelve null y applyAudio sigue por
+           el camino de siempre. */
+        if (focused && gains && !gains.has(focused)) gainFor(focused);
       }
+      if (focused) applyAudio(focused, true);
     });
   }
 

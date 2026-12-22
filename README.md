@@ -2437,3 +2437,14 @@ En Android y en compu la barra sigue regulando como antes. Probado con las
 reglas de iPhone programadas en el navegador de prueba: la versión anterior
 quedaba trabada igual que en el teléfono y esta no se traba en ningún paso.
 **Falta confirmarlo en un iPhone de verdad.**
+
+**187. Se deshacen los puntos 185 y 186: el sonido vuelve a como estaba.**
+La barra tiene que subir y bajar el volumen, también en iPhone, y esos dos
+cambios lo rompieron (primero trababa el video, después dejaba la barra
+solo como prender/apagar). `index.html`, `style.css`, `audio.js` y
+`player.js` quedaron idénticos a como estaban en el punto 184: sin cartel,
+sin salto de la placa y con la barra regulando el volumen.
+
+Sigue pendiente lo que se quería arreglar: al subir la barra apenas carga,
+puede tardar en sonar. Dato medido en el archivo: el reel no tiene sonido
+audible en sus primeros 2 segundos (la placa con el nombre).
