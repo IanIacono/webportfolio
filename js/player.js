@@ -412,6 +412,13 @@
       /* Prender el sonido es un click de verdad, que es lo que el
          navegador pide para dejar arrancar el motor de audio. */
       if (state && !state.muted) {
+        /* ANDROID, ARRANCANDO POR LA BARRA. La barra avisa apenas se APOYA
+           el dedo, y ahi Chrome todavia no deja sonar: si igual se le saca
+           el "muted" al video, lo PAUSA y queda trabado. Mientras la
+           persona no haya completado ningun toque no se toca nada; al
+           SOLTAR, audio.js vuelve a avisar y ahi si se prende. */
+        var activado = navigator.userActivation;
+        if (activado && !activado.hasBeenActive) return;
         resumeCtx();
         /* Y es tambien el momento de enchufar el video que esta sonando
            al grafo de audio, si todavia no lo estaba -- en la practica,

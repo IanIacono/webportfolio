@@ -2510,3 +2510,13 @@ Elegido en la página de prueba (opción 3): no frena la imagen ni hace tic.
   `/prueba/`.
 
 Android y compu quedan como en el punto 184, con su barra.
+
+**194. En Android, arrancar por la barra ya no traba el video.**
+Si lo primero era tocar o arrastrar la barra, el video quedaba pausado y
+sin sonido, y el botón no lo destrababa. El sitio prendía el sonido al
+apoyar el dedo, cuando Chrome todavía no lo permite, y Chrome pausaba el
+video. Ahora espera a que sueltes: el video sigue y suena en ese momento.
+
+Reproducido y verificado con las reglas de Chrome en el navegador de
+prueba (antes: trabado en arrastrar y en tocar; ahora: anda y suena).
+Falta confirmarlo en un Android de verdad. iPhone y compu no cambian.
