@@ -2482,3 +2482,11 @@ ancho; **falta confirmarlo en un iPhone de verdad.**
 
 En compu no cambia nada. Probado en el navegador de prueba; **el "tic", la
 fluidez y el zoom hay que confirmarlos en un iPhone de verdad.**
+
+**191. Página de prueba de sonido (`/prueba/`), temporal.**
+En un iPhone real, el 190 no se escuchó con fundido y el video se frena un
+instante al tocar el botón. Como eso no se puede reproducir fuera del
+teléfono, se armó una página aparte, sin links y sin indexar, para comparar
+tres formas de prender el sonido. No cambia nada del portfolio. Usa los
+primeros 30 s del audio del reel, copiados sin recomprimir (1,2 MB). Se
+borra cuando se elija una.
