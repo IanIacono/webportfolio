@@ -2520,3 +2520,12 @@ video. Ahora espera a que sueltes: el video sigue y suena en ese momento.
 Reproducido y verificado con las reglas de Chrome en el navegador de
 prueba (antes: trabado en arrastrar y en tocar; ahora: anda y suena).
 Falta confirmarlo en un Android de verdad. iPhone y compu no cambian.
+
+**195. Icono de sonido apagado tachado, y prueba de pantalla de entrada.**
+- En todo el sitio, el botón con el sonido apagado muestra el parlante
+  tachado por una diagonal (antes, con una cruz al costado).
+- En `/prueba/` (temporal, sin links ni indexar) hay una copia del sitio
+  con pantalla de entrada en celular: texto de "activá el audio" y un
+  botón "Activar sonido de la web". Al tocarlo arranca el reel desde el
+  principio con sonido y la barra regula, también en iPhone. El portfolio
+  no cambia su comportamiento. **Falta probarlo en teléfonos reales.**
