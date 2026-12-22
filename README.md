@@ -2490,3 +2490,11 @@ teléfono, se armó una página aparte, sin links y sin indexar, para comparar
 tres formas de prender el sonido. No cambia nada del portfolio. Usa los
 primeros 30 s del audio del reel, copiados sin recomprimir (1,2 MB). Se
 borra cuando se elija una.
+
+**192. Tres pruebas más en `/prueba/` (4, 5 y 6).**
+Se buscó en foros y en los reportes de Safari: no hay una solución
+confirmada en un iPhone para regular el volumen sin que se frene la
+imagen. Se suman para probar: avisarle al iPhone desde la carga que la
+página va a sonar (4 y 5), y volver a la placa del principio al prender el
+sonido, donde la imagen casi no cambia durante 2,2 s y un freno no se ve
+(6). El portfolio no cambió.
