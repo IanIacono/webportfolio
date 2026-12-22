@@ -83,7 +83,10 @@
   function paint() {
     /* Apenas hay sonido, la barra aparece y ya no se vuelve a esconder. */
     if (soloBoton && !state.muted) {
-      soloBoton.classList.remove("is-solo-boton");
+      var fila = soloBoton;
+      fila.classList.add("is-abriendo");
+      setTimeout(function () { fila.classList.remove("is-abriendo"); }, 550);
+      fila.classList.remove("is-solo-boton");
       soloBoton = null;
     }
     toggles.forEach(function (toggle) {
@@ -147,6 +150,9 @@
       trabado = !state.muted && !!(bus.sinSalida && bus.sinSalida());
     });
     toggle.addEventListener("click", function () {
+      /* Si este toque va a PRENDER el sonido, que entre de a poco. */
+      var bus = window.AudioBus;
+      if ((trabado || state.muted) && bus.entradaSuave) bus.entradaSuave();
       if (trabado) { trabado = false; window.AudioBus.destrabar(); return; }
       window.AudioBus.setMuted(!state.muted);
     });

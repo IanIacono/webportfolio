@@ -89,6 +89,13 @@
   var FADE_S = 0.1;
   var FADE_MS = FADE_S * 1000;
 
+  /* Al PRENDER el sonido con el boton en el celular, la entrada es un poco
+     mas larga y arranca un instante despues, para que no haga "tic". */
+  var ENTRADA_ESPERA_S = 0.06;
+  var ENTRADA_S = 0.35;
+  var entrando = false;
+  var entrandoTimer = null;
+
   var AudioCtx = window.AudioContext || window.webkitAudioContext;
   var audioCtx = null;
   /* elemento -> su control de ganancia (o null si no se pudo enchufar).
@@ -195,9 +202,12 @@
        Si algun dia se lo quiere volver a probar, la sonda que mide las
        dos formas esta en el historial de esta sesion. */
     var v = p.value;
+    var suave = entrando && to > 0;
+    var desde = now + (suave ? ENTRADA_ESPERA_S : 0);
     p.cancelScheduledValues(now);
     p.setValueAtTime(v, now);
-    p.linearRampToValueAtTime(to, now + FADE_S);
+    if (suave) p.setValueAtTime(v, desde);
+    p.linearRampToValueAtTime(to, desde + (suave ? ENTRADA_S : FADE_S));
   }
 
   function clearStop(el) {
@@ -412,6 +422,12 @@
        sonido figura prendido pero el motor de audio no arranco. */
     window.AudioBus.sinSalida = function () {
       return !!audioCtx && audioCtx.state !== "running";
+    };
+    window.AudioBus.entradaSuave = function () {
+      if (!isTouch) return;
+      entrando = true;
+      clearTimeout(entrandoTimer);
+      entrandoTimer = setTimeout(function () { entrando = false; }, 600);
     };
     window.AudioBus.destrabar = function () {
       resumeCtx();

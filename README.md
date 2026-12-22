@@ -2471,3 +2471,14 @@ empezar con el botón solo.
 Solo en iPhone (y iPad en vertical). Android y compu no cambian. Probado
 en el navegador de prueba haciéndose pasar por iPhone, a 320, 390 y 430 de
 ancho; **falta confirmarlo en un iPhone de verdad.**
+
+**190. Botón de sonido del celular: entrada suave, animación fluida y sin zoom.**
+- Al prender el sonido con el botón, entra con un fundido: 0,06 s de
+  silencio y 0,35 s de subida (antes 0,1 s).
+- La barra aparecía a los saltos porque se animaba su ancho, y la página
+  se recalculaba en cada cuadro (28 veces; ahora 2).
+- El doble toque sobre el botón ya no hace zoom, y el segundo toque ya no
+  cae sobre la barra recién aparecida (antes dejaba el volumen en 37%).
+
+En compu no cambia nada. Probado en el navegador de prueba; **el "tic", la
+fluidez y el zoom hay que confirmarlos en un iPhone de verdad.**
