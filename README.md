@@ -2415,3 +2415,25 @@ cambió nada. **Falta confirmarlo en un iPhone de verdad.**
 
 El tramo mudo está anotado en `index.html` (`data-salto-sonido="2.2"`): si
 cambiás el reel, hay que medirlo de nuevo o borrarlo.
+
+**186. En iPhone, mover la barra trababa el video. Arreglado.**
+El punto 185 no funcionó en un iPhone real: mi prueba daba por bueno
+activar el sonido al soltar el dedo después de arrastrar, y iOS **no lo
+acepta** (solo acepta un toque sin arrastre). Al intentarlo, pausaba el
+video.
+
+Qué cambió, **solo en iPhone y iPad**:
+
+- El sonido del reel sale del propio video, sin desviarlo por el motor de
+  audio del navegador (ese desvío, necesario para que la barra regulara, es
+  frágil en Safari).
+- Por eso la barra ahora **prende y apaga** (arriba de cero / en cero). El
+  volumen fino se regula con los botones del teléfono.
+- **Un toque** en el botón o en la barra prende el sonido al instante.
+- Si lo primero que hacés es **arrastrar**, iOS no deja: el video sigue
+  andando y aparece "Tocá el botón para escuchar".
+
+En Android y en compu la barra sigue regulando como antes. Probado con las
+reglas de iPhone programadas en el navegador de prueba: la versión anterior
+quedaba trabada igual que en el teléfono y esta no se traba en ningún paso.
+**Falta confirmarlo en un iPhone de verdad.**

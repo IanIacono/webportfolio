@@ -20,6 +20,26 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var isTouch = window.matchMedia("(hover: none)").matches;
 
+  /* EN IPHONE Y IPAD EL SONIDO DEL REEL SALE DEL PROPIO VIDEO.
+
+     Ahi el volumen de un <video> no se puede cambiar desde la pagina (lo
+     manejan los botones del telefono). Antes, para que la barra regulara
+     igual, el sonido se desviaba por el motor de audio del navegador (Web
+     Audio). En Safari ese desvio es fragil: el video podia trabarse o
+     quedar sin sonido. Asi que en iOS no se desvia nada: la barra prende
+     (arriba de cero) y apaga (en cero), y el volumen fino es el de los
+     botones del telefono. */
+  var volumenBloqueado = (function () {
+    var ios = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (ios) return true;
+    try {
+      var v = document.createElement("video");
+      v.volume = 0.5;
+      return v.volume === 1;
+    } catch (e) { return false; }
+  })();
+
   function formatTime(seconds) {
     if (!isFinite(seconds) || seconds < 0) seconds = 0;
     var m = Math.floor(seconds / 60);
@@ -386,8 +406,37 @@
        (decenas por segundo mientras se arrastra), y reasignarle .muted a
        un video que ya esta reproduciendo lo hace revisar su cadena de
        audio al pedo. */
-    if (video.muted !== !on) video.muted = !on;
-    if (bus) setLevel(video, bus.volume);
+    if (video.muted !== !on) {
+      video.muted = !on;
+      if (on && volumenBloqueado) confirmarSonido(video);
+    }
+    if (bus && !volumenBloqueado) setLevel(video, bus.volume);
+  }
+
+  /* iOS solo deja prender el sonido con un TOQUE. Soltar el dedo despues
+     de arrastrar no cuenta, y si igual se le saca el "muted" al video, lo
+     PAUSA. Asi que se comprueba: si no lo acepto, el video vuelve a mudo y
+     sigue andando, y se le pide a la persona un toque. Nunca se queda
+     trabado. */
+  function confirmarSonido(video) {
+    var volverAMudo = function () {
+      if (video.muted) return;
+      video.muted = true;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+      if (window.AudioBus) window.AudioBus.esperarToque();
+    };
+    var intento = video.play();
+    if (!intento || !intento.then) return;
+    intento.then(function () {
+      if (focused === video) saltarSilencioInicial(video);
+      /* Por las dudas de que la pausa llegue un instante despues. */
+      setTimeout(function () {
+        if (focused === video && video.paused) volverAMudo();
+      }, 300);
+    }).catch(function (error) {
+      if (!error || error.name !== "AbortError") volverAMudo();
+    });
   }
 
   function focusVideo(video) {
@@ -432,7 +481,8 @@
          hace que iOS lo PAUSE, y apoyar el dedo no es un gesto valido --
          soltarlo si. audio.js vuelve a avisar al soltar.
          Una vez enchufado esto no corre mas: el sonido sigue al dedo. */
-      if (window.AudioBus.holding && focused && !(gains && gains.get(focused))) return;
+      if (window.AudioBus.holding && focused && focused.muted &&
+          !(gains && gains.get(focused))) return;
 
       /* Prender el sonido es un click de verdad, que es lo que el
          navegador pide para dejar arrancar el motor de audio. */
@@ -459,9 +509,11 @@
          permite dentro de un gesto del usuario. Prender el sonido lo
          es. Si fallara, gainFor devuelve null y applyAudio sigue por
          el camino de siempre. */
-      if (focused && gains && !gains.has(focused)) gainFor(focused);
+      if (focused && gains && !gains.has(focused) && !volumenBloqueado) gainFor(focused);
       if (focused) {
-        if (estabaCallado) saltarSilencioInicial(focused);
+        /* En iOS el salto se hace despues de confirmar que el sonido
+           arranco (ver confirmarSonido). */
+        if (estabaCallado && !volumenBloqueado) saltarSilencioInicial(focused);
         estabaCallado = false;
         applyAudio(focused, true);
       }

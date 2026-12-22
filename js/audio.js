@@ -49,6 +49,12 @@
      cuando el dedo se SUELTA; ver ahi. */
   var holding = false;
 
+  /* true cuando la persona pidio sonido pero el telefono lo rechazo (iOS,
+     despues de un arrastre: ver player.js). La barra se queda donde la
+     dejo, el boton sigue en "apagado" y aparece el cartel "Toca el
+     boton". */
+  var pending = false;
+
   /* Guardar el volumen elegido, pero con freno.
 
      localStorage.setItem es sincronico: frena todo lo demas hasta que
@@ -81,7 +87,8 @@
        forma mas intuitiva de activar el sonido, ademas del boton. Un input
        deshabilitado tambien desaparece de la navegacion por teclado, y no
        queremos que el volumen se pueda perder de esa forma. */
-    var shown = state.muted ? 0 : pct;
+    var shown = state.muted && !pending ? 0 : pct;
+    document.documentElement.classList.toggle("audio-pendiente", pending);
     sliders.forEach(function (slider) {
       slider.value = String(shown);
       slider.classList.toggle("is-muted", state.muted);
@@ -104,6 +111,7 @@
     get volume() { return state.volume; },
     get holding() { return holding; },
     setMuted: function (value) {
+      pending = false;
       state.muted = !!value;
       /* Si te habias quedado en 0 arrastrando la barra, al reactivar el
          sonido con el boton hace falta un volumen audible de verdad. */
@@ -113,9 +121,18 @@
       notify();
     },
     setVolume: function (value) {
+      pending = false;
       state.volume = Math.min(1, Math.max(0, value));
       state.muted = state.volume <= 0;
       persist();
+      paint();
+      notify();
+    },
+    /* El telefono no dejo prender el sonido: se vuelve a "apagado" sin
+       perder el nivel elegido, a la espera de un toque. */
+    esperarToque: function () {
+      state.muted = true;
+      pending = true;
       paint();
       notify();
     },
