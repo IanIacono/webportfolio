@@ -2146,3 +2146,29 @@ audio a 317 kbps**, que para un preview de 480p es muy alto. En
 *Detrás del Puesto* el audio es el **79%** del archivo. Bajarlo a 192
 kbps ahorraría 1,8 MB más y en una prueba a ciegas no se nota, pero es
 tu audio y sos vos el que tiene el oído, así que no lo toqué.
+
+**177. En celular ahora hay barra de volumen, y está debajo del reel.**
+Antes en celular había solo un botón redondo grande arriba del video:
+servía para silenciar o activar, pero no para **regular** el volumen.
+Ahora está el control completo, igual que en la computadora: el botón
+redondo a la izquierda y la barra a su derecha. Tocás el botón para
+silenciar o activar, y arrastrás la barra con el dedo para subir o
+bajar. Probado con toques y arrastres de verdad: el volumen baja
+arrastrando, los dos controles (este y el del header) quedan
+sincronizados, y el reel sigue lo que marcan.
+
+Y **cambió de lugar**: antes estaba arriba del video y ahora va debajo,
+como pediste. De paso se simplificó bastante por dentro. Arriba, el
+botón se ubicaba con JavaScript, que medía el hueco entre los links y el
+borde del reel y lo centraba ahí en cada cambio de tamaño de pantalla.
+Ahora el control va apilado con el video y lo acomoda el flujo normal de
+la página: se borraron esas líneas de JavaScript y no puede quedar
+descolocado si algo cambia de tamaño antes de que alcance a medir.
+
+Un detalle que apareció midiendo: en pantallas cortas el control
+terminaba encima del "See Projects" de abajo (en un iPhone SE llegaba
+hasta los 509px y el "See Projects" empieza en 488). Ahora el reel y su
+control se centran en el espacio que queda **por encima** de ese texto.
+Verificado en iPhone SE, iPhone 13, un Android de 360px y una tablet de
+768: en todos el control queda debajo del video, centrado, y sin pisar
+nada.

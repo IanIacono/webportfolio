@@ -850,6 +850,21 @@ p { text-wrap: pretty; }
   .audio-control__level { display: block; }
 }
 
+/* EXCEPCION: el control que esta debajo del reel (la version movil) SI
+   muestra su barra en cualquier ancho. La regla de arriba la esconde en
+   pantallas angostas porque en la barra de navegacion no entra al lado de
+   los links -- pero esta vive sola en su propia fila debajo del video, asi
+   que lugar le sobra. Y es el UNICO lugar donde se puede regular el
+   volumen en celular: el control del header ahi no existe (ver
+   ".audio-control--nav { display: none }" en la seccion responsive). */
+.audio-control--hero .audio-control__level {
+  display: block;
+  /* Ancho comodo para arrastrar con el dedo, pero que entre junto con el
+     boton redondo hasta en las pantallas mas angostas: a 320px de ancho,
+     50 del boton + 12 de separacion + 147 de barra = 209 de 320. */
+  width: min(180px, 46vw);
+}
+
 
 /* ==========================================================================
    06. PAGINAS
@@ -1145,6 +1160,9 @@ p { text-wrap: pretty; }
    clases .nav__brand-name / .nav__brand-role para el texto -- mismo
    estilo, un solo lugar donde tocar la tipografia si hace falta. */
 .hero__welcome { display: none; }
+/* Igual que .hero__welcome: solo celular/tablet. En escritorio el control
+   de sonido es el del header (.audio-control--nav), que ahi si se ve. */
+.hero__audio-row { display: none; }
 @media (max-width: 900px) {
   .hero__welcome {
     display: block;
@@ -1175,28 +1193,44 @@ p { text-wrap: pretty; }
     padding-inline: clamp(0.125rem, 1.95vw, var(--sp-2));
     font-size: clamp(0.5625rem, 2.75vw, var(--fs-2xs));
   }
-  /* El "top" y el "height" de este wrap los calcula JS (ver "7. CENTRAR
-     EL BOTON..." en main.js), no CSS: .hero centra el marco del reel
-     verticalmente (align-items:center, mas abajo en este archivo) para
-     repartir el aire libre arriba/abajo, asi que el hueco real entre el
-     borde de abajo de los links y el borde de arriba del video cambia
-     segun el alto de pantalla -- no hay forma de calcularlo con un
-     numero fijo en CSS. Position:absolute lo saca del flujo de
-     .hero__welcome (que si no, seguiria empujando para abajo con su
-     tamano normal) para que JS lo pueda ubicar a mano en ese hueco. */
-  .hero__welcome-audio-wrap {
-    position: absolute;
-    left: 0;
-    width: 100%;
+  /* El control de sonido va DEBAJO del reel, apilado con el: .hero pasa
+     a columna y centra el conjunto (video + control) en el aire libre
+     que queda entre la bienvenida de arriba y el "See Projects" de
+     abajo.
+
+     Antes este bloque estaba ARRIBA del video y posicionado a mano desde
+     JavaScript, que medía el hueco entre los links y el borde del reel
+     en cada resize. Apilado en el flujo normal no hace falta nada de
+     eso: se acomoda solo a cualquier alto de pantalla, y no puede quedar
+     descolocado si algo cambia de tamaño antes de que JS vuelva a medir. */
+  .hero { flex-direction: column; }
+  /* Con el control apilado debajo del reel, el conjunto se centra en el
+     alto libre de .hero -- y ese alto libre llegaba hasta el piso, donde
+     vive el "See Projects" (.hero__scroll, position:absolute, pegado
+     abajo). En pantallas cortas el control terminaba encima de el:
+     medido en un iPhone SE, el control llegaba hasta los 509px y el
+     "See Projects" empieza en 488.
+
+     Esta holgura extra le reserva su lugar. Se suma aparte en vez de
+     agrandar --hero-bottom-clearance a proposito: esa variable tambien
+     entra en el calculo de --reel-w (ver :root), asi que tocarla
+     achicaria el reel en algunas pantallas. Aca solo cambia donde se
+     centra el conjunto. */
+  .hero { padding-bottom: calc(var(--hero-bottom-clearance) + 4.25rem); }
+  .hero__audio-row {
     display: flex;
-    align-items: center;
     justify-content: center;
+    width: 100%;
+    margin-top: var(--sp-5);
   }
-  /* Un poco mas grande que el tamano base de .audio-control__toggle
-     (calc(var(--tap) + 6px), 50px). */
+  /* Se queda con el tamano base de .audio-control__toggle (50px). Antes
+     era mas grande (+12px) porque estaba solo en el medio de la pantalla
+     y tenia que leerse como el elemento principal de esa zona; ahora
+     comparte fila con la barra de volumen, y a ese tamano la fila entera
+     queda mas despareja de lo que conviene. */
   .hero__welcome-audio {
-    width: calc(var(--tap) + 12px);
-    height: calc(var(--tap) + 12px);
+    width: calc(var(--tap) + 6px);
+    height: calc(var(--tap) + 6px);
   }
 }
 

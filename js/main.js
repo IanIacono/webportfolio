@@ -711,41 +711,14 @@
   }
 
   /* ======================================================================
-     7. CENTRAR EL BOTON DE SONIDO DE LA BIENVENIDA MOVIL (.hero__welcome)
-     Tiene que quedar centrado en el hueco real entre el borde de abajo de
-     los links (Showreel/Projects/Contact) y el borde de arriba del video
-     -- pero ese hueco no se puede calcular con un numero fijo en CSS:
-     .hero centra el marco del reel verticalmente en el aire libre que
-     sobra (align-items:center, solo en celular/tablet), asi que ese
-     borde de arriba se mueve segun el alto de pantalla. Se mide de
-     verdad, con getBoundingClientRect(), y se posiciona a mano.
+     7. (libre)
+     Aca vivia el calculo que ubicaba a mano el boton de sonido de la
+     bienvenida movil: medía el hueco entre los links y el borde de
+     arriba del reel y lo centraba ahi en cada resize. Ya no hace falta:
+     el control pasó a estar DEBAJO del video y apilado con el (.hero en
+     columna, ver ".hero__audio-row" en el CSS), asi que lo acomoda el
+     flujo normal de la pagina.
      ====================================================================== */
-
-  var welcomeLinks = document.querySelector(".hero__welcome-links");
-  var welcomeAudioWrap = document.querySelector(".hero__welcome-audio-wrap");
-  var welcomeBox = document.querySelector(".hero__welcome");
-  var welcomeFrame = document.querySelector(".hero__frame");
-
-  if (welcomeLinks && welcomeAudioWrap && welcomeBox && welcomeFrame) {
-    var positionWelcomeAudio = function () {
-      if (window.innerWidth > 900) return;
-      var boxTop = welcomeBox.getBoundingClientRect().top;
-      var linksBottom = welcomeLinks.getBoundingClientRect().bottom;
-      var frameTop = welcomeFrame.getBoundingClientRect().top;
-      var height = frameTop - linksBottom;
-      if (height <= 0) return; /* pantalla muy baja: no forzar nada raro */
-      welcomeAudioWrap.style.top = (linksBottom - boxTop) + "px";
-      welcomeAudioWrap.style.height = height + "px";
-    };
-    positionWelcomeAudio();
-    window.addEventListener("resize", positionWelcomeAudio);
-    /* Si la tipografia todavia no cargo, el alto de los links puede
-       correrse un poco al terminar de cargar -- se recalcula. */
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(positionWelcomeAudio);
-    }
-  }
-
 
   /* ======================================================================
      8. BOTON "VOLVER AL REEL"

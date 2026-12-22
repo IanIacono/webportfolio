@@ -20,14 +20,15 @@
   "use strict";
 
   var STORAGE_KEY = "ii-volumen";
-  /* Mas de un boton puede existir a la vez (el del header + la copia
-     movil arriba del reel, que se ve mientras .nav__right todavia esta
-     oculto -- ver build.py y css/style.css): todos quedan sincronizados,
-     cualquiera refleja y controla el mismo estado. La barra de volumen
-     sigue siendo una sola, esa no se duplica. */
+  /* Puede haber mas de un control a la vez: el del header y la copia
+     movil que se ve debajo del reel (el header en celular recien aparece
+     al scrollear). Los dos son completos -- boton + barra -- y los dos
+     reflejan y controlan el mismo estado, asi que se buscan TODOS los
+     botones y TODAS las barras, sin importar donde viven. Si se agrega
+     otro control en cualquier parte del HTML, queda sincronizado solo. */
   var toggles = Array.prototype.slice.call(document.querySelectorAll(".audio-control__toggle"));
-  var slider = document.querySelector(".audio-control__level");
-  if (!toggles.length || !slider) return;
+  var sliders = Array.prototype.slice.call(document.querySelectorAll(".audio-control__level"));
+  if (!toggles.length || !sliders.length) return;
 
   var state = { muted: true, volume: 0.8 };
 
@@ -56,13 +57,15 @@
        deshabilitado tambien desaparece de la navegacion por teclado, y no
        queremos que el volumen se pueda perder de esa forma. */
     var shown = state.muted ? 0 : pct;
-    slider.value = String(shown);
-    slider.classList.toggle("is-muted", state.muted);
-    slider.style.setProperty("--level", shown + "%");
-    /* Numero sin unidad, para que el CSS pueda usarlo en un calc() y hacer
-       que el resplandor de la barra crezca junto con el volumen. */
-    slider.style.setProperty("--level-num", String(shown));
-    slider.setAttribute("aria-valuetext", state.muted ? "Silenciado" : pct + "%");
+    sliders.forEach(function (slider) {
+      slider.value = String(shown);
+      slider.classList.toggle("is-muted", state.muted);
+      slider.style.setProperty("--level", shown + "%");
+      /* Numero sin unidad, para que el CSS pueda usarlo en un calc() y
+         hacer que el resplandor de la barra crezca junto con el volumen. */
+      slider.style.setProperty("--level-num", String(shown));
+      slider.setAttribute("aria-valuetext", state.muted ? "Silenciado" : pct + "%");
+    });
   }
 
   function notify() {
@@ -99,8 +102,10 @@
     });
   });
 
-  slider.addEventListener("input", function () {
-    window.AudioBus.setVolume(Number(slider.value) / 100);
+  sliders.forEach(function (slider) {
+    slider.addEventListener("input", function () {
+      window.AudioBus.setVolume(Number(slider.value) / 100);
+    });
   });
 
   paint();

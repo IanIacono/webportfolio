@@ -209,23 +209,6 @@
             <a class="nav__link" href="#contact" data-es="Contacto">Contact</a>
           </div>
 
-          <!-- Envuelto en su propio div (que ocupa todo el espacio que
-               sobra debajo de los links) para poder centrarlo justo en
-               el medio de ese espacio -- entre el borde de abajo de los
-               links y el borde de arriba del reel -- en vez de pegarlo
-               contra los links con un margen fijo. -->
-          <div class="hero__welcome-audio-wrap">
-            <!-- Copia movil del boton de sonido (sin la barra de volumen),
-                 para que se vea ya de entrada -- el de .nav__right (el que
-                 titila/vibra) recien se muestra al hacer scroll, y para
-                 entonces ya pudiste haber visto el reel en silencio. Mismo
-                 boton, mismo estado: audio.js los mantiene sincronizados
-                 (los busca a todos por la clase .audio-control__toggle,
-                 sin importar donde viven). -->
-            <button type="button" class="audio-control__toggle hero__welcome-audio" aria-pressed="false" aria-label="Turn on site sound">
-              <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg>
-            </button>
-          </div>
         </div>
 
         <div class="hero__frame">
@@ -257,6 +240,35 @@
                 <svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="icon-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
               </button>
             </div>
+          </div>
+        </div>
+
+        <!-- CONTROL DE SONIDO DEL REEL (solo celular/tablet).
+
+             Va aca, DEBAJO del marco del video y como hermano suyo, para
+             que .hero los apile y los centre a los dos juntos (ver
+             "flex-direction: column" en la seccion responsive del CSS).
+             Antes vivia adentro de .hero__welcome, ARRIBA del video, y
+             hacia falta JavaScript que midiera el hueco libre y lo
+             ubicara a mano; apilado en el flujo normal no hace falta nada
+             de eso y se acomoda solo a cualquier alto de pantalla.
+
+             Es el control COMPLETO, igual que en escritorio: el boton
+             redondo a la izquierda (tocarlo silencia o activa) y la barra
+             de volumen a su derecha (arrastrarla regula). Antes aca habia
+             solo el boton, asi que en celular no se podia regular el
+             volumen: solo prenderlo o apagarlo.
+
+             Mismo estado que el control del header: audio.js mantiene
+             sincronizados todos los botones Y todas las barras, sin
+             importar donde viven. -->
+        <div class="hero__audio-row">
+          <div class="audio-control audio-control--hero">
+            <button type="button" class="audio-control__toggle hero__welcome-audio" aria-pressed="false" aria-label="Turn on site sound">
+              <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg>
+            </button>
+            <input type="range" class="audio-control__level" min="0" max="100" value="80" step="1"
+                   aria-label="Site volume" style="--level-num:80">
           </div>
         </div>
 
