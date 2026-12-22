@@ -2200,3 +2200,52 @@ Verificado en iPhone SE, iPhone 13, un Android de 360px y una tablet de
 768: tocando al 15% del largo (bien lejos de la bolita) el volumen salta
 ahí, y arrastrando del 10% al 95% llega a 0,94. El control del header en
 computadora quedó igual que antes: 140px de barra y 42 de ícono.
+
+**179. Tres arreglos en la barra de volumen de celular (y uno grande que apareció buscándolos).**
+La barra pasó de 226 a 250px. Y los otros tres:
+
+**El recuadro que aparecía al tocar.** Era el destello que el navegador
+pinta encima de lo que tocás, para confirmarte que registró el toque. En
+un botón sirve; en una barra que se arrastra, parece que se seleccionó
+algo. Sacado, junto con la posibilidad de "pintar" el control como si
+fuera texto.
+
+**Que la bolita no seguía al dedo si no la agarrabas justo.** Esto yo lo
+había dado por arreglado y no lo estaba, porque lo probé en el navegador
+equivocado. El `<input type="range">` no se comporta igual en todos
+lados: en Chrome apoyás el dedo en cualquier parte del riel y arrastrás
+desde ahí, pero **en Safari de iPhone el arrastre solo agarra si tocaste
+la bolita** — si tocás el riel, la bolita salta a ese punto y se queda
+ahí. Mi prueba corría en Chrome, así que daba bien. Ahora el arrastre lo
+calcula el sitio y no el navegador: donde está el dedo, ahí va la
+bolita, en todos lados igual. Verificado: apoyando en el 20% el volumen
+va a 0,18, y moviendo el dedo lo sigue punto por punto (0,35→0,34,
+0,50→0,50, 0,65→0,66, 0,80→0,82, 0,95→0,98).
+
+**Que el video se trababa al mover la barra.** Tenía dos causas, las
+dos medidas. La primera: el volumen elegido se guardaba en el disco del
+teléfono **en cada movimiento del dedo** — 56 escrituras en un solo
+arrastre. Esa operación frena todo lo demás mientras dura. Ahora se
+espera a que la mano se quede quieta y se escribe una sola vez: medido,
+de 56 a 2.
+
+**Y la segunda es la grande: en iPhone la barra de volumen nunca
+funcionó.** En iOS el volumen de un `<video>` es de solo lectura — el
+sistema lo ignora a propósito, porque ahí el volumen lo manejás con los
+botones del teléfono. O sea que arrastrar la barra no te cambiaba el
+volumen del reel: solo funcionaban mutear y desmutear. Encima, cada
+movimiento le reescribía propiedades al video, que es parte de lo que lo
+hacía trabar.
+
+Ahora el reel pasa por el motor de audio del navegador (el mismo que ya
+usábamos para los fades de los hover) la primera vez que prendés el
+sonido. Ahí el volumen lo decide una ganancia de audio y no el elemento,
+así que **sí funciona en iPhone**, y arrastrar la barra ya no le toca
+nada al video. Verificado: con la barra al 80% la ganancia queda en
+0,80; bajándola al 30% queda en 0,286; silenciando queda en 0; y el reel
+sigue reproduciéndose parejo mientras se arrastra (avanzó 1,50s en 1,5s
+reales). Entrar a un proyecto y volver también deja todo como estaba.
+
+Lo probé en celular y en computadora, con dedo, con mouse y con teclado
+(las flechas siguen regulando el volumen, que es importante para quien
+no usa mouse).

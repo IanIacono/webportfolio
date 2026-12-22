@@ -41,9 +41,26 @@
 
   var listeners = [];
 
+  /* Guardar el volumen elegido, pero con freno.
+
+     localStorage.setItem es sincronico: frena todo lo demas hasta que
+     termina de escribir. Y esto se llamaba en CADA evento de la barra --
+     medido, 56 escrituras en un solo arrastre del dedo. En una compu no
+     se nota; en un telefono ese goteo de escrituras es justo lo que
+     hacia trabar el video mientras se movia la barra.
+
+     Ahora se espera a que la mano se quede quieta un rato y recien ahi
+     se escribe una sola vez. Lo que se guarda es el volumen final, que
+     es lo unico que importa: los valores intermedios de un arrastre no
+     le interesan a nadie. */
+  var persistTimer = null;
   function persist() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ volume: state.volume })); }
-    catch (e) {}
+    if (persistTimer) clearTimeout(persistTimer);
+    persistTimer = setTimeout(function () {
+      persistTimer = null;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ volume: state.volume })); }
+      catch (e) {}
+    }, 350);
   }
 
   function paint() {
@@ -103,9 +120,63 @@
   });
 
   sliders.forEach(function (slider) {
+    /* El camino nativo: teclado (flechas) y cualquier navegador donde no
+       lleguen los eventos de puntero de mas abajo. */
     slider.addEventListener("input", function () {
       window.AudioBus.setVolume(Number(slider.value) / 100);
     });
+
+    /* Y el arrastre, manejado a mano.
+
+       El <input type="range"> nativo no se comporta igual en todos
+       lados: en Chrome podes apoyar el dedo en cualquier parte del riel
+       y arrastrar desde ahi, pero en Safari de iPhone el arrastre SOLO
+       agarra si tocaste justo la bolita -- si tocaste el riel, la bolita
+       salta a ese punto y ahi se queda, no te sigue. Esa diferencia no
+       se puede arreglar con CSS, y tampoco se ve probando en Chrome.
+
+       Asi que el arrastre lo calculamos nosotros: donde esta el dedo,
+       ahi va la bolita, en todos los navegadores por igual.
+       setPointerCapture ademas hace que los movimientos nos sigan
+       llegando aunque el dedo se vaya fuera de la barra, que es lo que
+       pasa siempre que uno arrastra rapido. */
+    var THUMB = 16; /* ancho de la bolita, igual que en el CSS */
+    var desdeElDedo = function (e) {
+      var r = slider.getBoundingClientRect();
+      /* El recorrido util no es todo el ancho: la bolita no puede salirse
+         del riel, asi que su centro va de THUMB/2 a (ancho - THUMB/2).
+         Sin descontarlo, el dedo y la bolita quedan corridos hasta 8px
+         en las puntas. */
+      var util = r.width - THUMB;
+      if (util <= 0) return;
+      var k = (e.clientX - r.left - THUMB / 2) / util;
+      if (k < 0) k = 0;
+      if (k > 1) k = 1;
+      window.AudioBus.setVolume(k);
+    };
+
+    slider.addEventListener("pointerdown", function (e) {
+      if (e.button != null && e.button > 0) return; /* click derecho, no */
+      try { slider.setPointerCapture(e.pointerId); } catch (err) {}
+      desdeElDedo(e);
+      /* Corta el comportamiento nativo (que es el que no sirve en iPhone)
+         y de paso evita que al tocar quede el recuadro de seleccion. */
+      e.preventDefault();
+    });
+
+    slider.addEventListener("pointermove", function (e) {
+      var agarrado = false;
+      try { agarrado = slider.hasPointerCapture(e.pointerId); } catch (err) {}
+      if (!agarrado) return;
+      desdeElDedo(e);
+      e.preventDefault();
+    });
+
+    var soltar = function (e) {
+      try { slider.releasePointerCapture(e.pointerId); } catch (err) {}
+    };
+    slider.addEventListener("pointerup", soltar);
+    slider.addEventListener("pointercancel", soltar);
   });
 
   paint();

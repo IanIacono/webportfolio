@@ -249,7 +249,7 @@
       if (st.to !== 0) fadeTo(el, vol, st.done);
       return;
     }
-    el.volume = vol;
+    if (el.volume !== vol) el.volume = vol;
   }
 
   /* Arranca una vista previa con fundido de entrada. */
@@ -341,7 +341,11 @@
        exactamente el corte que el fundido esta evitando. Su propio
        fundido lo deja en cero y ahi lo apaga. */
     if (!on && isFadingOut(video)) return;
-    video.muted = !on;
+    /* Solo si cambia: esto corre en cada evento de la barra de volumen
+       (decenas por segundo mientras se arrastra), y reasignarle .muted a
+       un video que ya esta reproduciendo lo hace revisar su cadena de
+       audio al pedo. */
+    if (video.muted !== !on) video.muted = !on;
     if (bus) setLevel(video, bus.volume);
   }
 
@@ -362,7 +366,32 @@
     window.AudioBus.subscribe(function (state) {
       /* Prender el sonido es un click de verdad, que es lo que el
          navegador pide para dejar arrancar el motor de audio. */
-      if (state && !state.muted) resumeCtx();
+      if (state && !state.muted) {
+        resumeCtx();
+        /* Y es tambien el momento de enchufar el video que esta sonando
+           al grafo de audio, si todavia no lo estaba -- en la practica,
+           el reel (las tarjetas ya se enchufan solas en startPreview).
+
+           Dos motivos. El primero es iOS: ahi el ".volume" de un <video>
+           es de solo lectura, el sistema lo ignora, y el volumen lo
+           maneja el usuario con los botones del telefono. O sea que en
+           iPhone la barra de volumen no podia funcionar mientras el
+           sonido saliera por el elemento: solo andaba mutear y
+           desmutear. Por el grafo si funciona, porque ahi el volumen lo
+           decide una ganancia de Web Audio y no el elemento.
+
+           El segundo es que arrastrar la barra deja de escribirle
+           propiedades al <video> decenas de veces por segundo (que es lo
+           que lo hacia trabar) y pasa a programar rampas de ganancia,
+           que no tocan el elemento para nada.
+
+           Va aca y no antes a proposito: enchufar al grafo necesita que
+           el motor de audio pueda arrancar, y eso el navegador solo lo
+           permite dentro de un gesto del usuario. Prender el sonido lo
+           es. Si fallara, gainFor devuelve null y applyAudio sigue por
+           el camino de siempre. */
+        if (focused && gains && !gains.has(focused)) gainFor(focused);
+      }
       if (focused) applyAudio(focused, true);
     });
   }
