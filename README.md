@@ -2172,3 +2172,31 @@ control se centran en el espacio que queda **por encima** de ese texto.
 Verificado en iPhone SE, iPhone 13, un Android de 360px y una tablet de
 768: en todos el control queda debajo del video, centrado, y sin pisar
 nada.
+
+**178. La barra de volumen de celular, más larga y más fácil de agarrar.**
+Tres cambios: la barra pasó de 179 a 226px de largo (en un iPhone 13),
+la bolita del ícono de 50 a 44px, y el riel —la línea que se ve— de 6 a
+9px de grosor.
+
+Lo de "tengo que tocar la bolita sí o sí" tenía una causa que no era la
+que parecía. Medido en el navegador, un toque en cualquier parte de la
+barra **ya saltaba** y ya se podía arrastrar desde ahí: el área que
+responde al dedo siempre fue toda la altura del control, 44px, no los
+6px de la línea. Lo que fallaba era el gesto, no la puntería.
+
+Pasa esto: cuando apoyás el dedo, el navegador no sabe todavía si vas a
+scrollear la página o a mover la barra, así que espera unos
+milisegundos antes de decidir. Si decide "scroll", el arrastre se pierde
+entero y parece que no respondió. Ahora la barra le avisa de antemano
+(`touch-action: pan-y`): el movimiento vertical sigue siendo scroll
+normal, el horizontal es de la barra y no se discute. El arrastre agarra
+desde el primer píxel y desde cualquier punto.
+
+Y el riel más grueso es por lo otro: uno apunta a lo que ve, y lo que se
+veía era una línea de 6px. A 9 se lee como algo para tocar a lo largo de
+todo su recorrido.
+
+Verificado en iPhone SE, iPhone 13, un Android de 360px y una tablet de
+768: tocando al 15% del largo (bien lejos de la bolita) el volumen salta
+ahí, y arrastrando del 10% al 95% llega a 0,94. El control del header en
+computadora quedó igual que antes: 140px de barra y 42 de ícono.

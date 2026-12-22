@@ -779,6 +779,18 @@ p { text-wrap: pretty; }
   height: var(--tap);
   background: transparent;
   cursor: pointer;
+  /* Clave en celular. Sin esto el navegador tiene que adivinar, en cada
+     toque, si el dedo va a scrollear la pagina o a mover la barra: se
+     queda esperando unos milisegundos antes de decidir y, si interpreta
+     scroll, el arrastre se pierde entero. Por eso daba la sensacion de
+     que habia que agarrar la bolita justo: lo que fallaba no era la
+     punteria sino el gesto.
+
+     "pan-y" le dice: el movimiento vertical es tuyo (la pagina sigue
+     scrolleando normal con el dedo apoyado aca), el horizontal es mio y
+     no lo discutas. Asi el arrastre agarra siempre, desde el primer
+     pixel y desde cualquier punto de la barra. */
+  touch-action: pan-y;
 }
 /* El tramo vacio va "hundido" (sombra interna, como un canal tallado);
    el tramo lleno va "de relieve" (brillo arriba), como en un fader fisico
@@ -859,11 +871,22 @@ p { text-wrap: pretty; }
    ".audio-control--nav { display: none }" en la seccion responsive). */
 .audio-control--hero .audio-control__level {
   display: block;
-  /* Ancho comodo para arrastrar con el dedo, pero que entre junto con el
-     boton redondo hasta en las pantallas mas angostas: a 320px de ancho,
-     50 del boton + 12 de separacion + 147 de barra = 209 de 320. */
-  width: min(180px, 46vw);
+  /* Lo mas larga que entre: cuanto mas larga, mas fino se puede regular
+     con el dedo. Entra junto con el boton hasta en las pantallas mas
+     angostas: a 320px de ancho son 44 del boton + 12 de separacion + 186
+     de barra = 242 de 320. */
+  width: min(230px, 58vw);
 }
+/* Riel un poco mas grueso que el del header (6px). El area que responde
+   al dedo siempre fue toda la altura del control (44px), pero la linea
+   que se VE era de 6px, y uno apunta a lo que ve. A 9px se lee como algo
+   para tocar a lo largo de todo su recorrido, sin dejar de ser una linea
+   fina. */
+.audio-control--hero .audio-control__level::-webkit-slider-runnable-track { height: 9px; }
+.audio-control--hero .audio-control__level::-moz-range-track { height: 9px; }
+/* La bolita se centra sola sobre el riel: (alto del riel - alto de la
+   bolita) / 2, o sea (9 - 16) / 2. */
+.audio-control--hero .audio-control__level::-webkit-slider-thumb { margin-top: -3.5px; }
 
 
 /* ==========================================================================
@@ -1229,8 +1252,8 @@ p { text-wrap: pretty; }
      comparte fila con la barra de volumen, y a ese tamano la fila entera
      queda mas despareja de lo que conviene. */
   .hero__welcome-audio {
-    width: calc(var(--tap) + 6px);
-    height: calc(var(--tap) + 6px);
+    width: var(--tap);
+    height: var(--tap);
   }
 }
 
