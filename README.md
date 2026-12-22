@@ -2338,3 +2338,33 @@ arrastrando en la barra nueva el volumen real del reel pasó de 70% a 30% y
 el video siguió andando; las tres barras marcan siempre lo mismo; con el
 teclado se llega con Tab y se regula con las flechas. En celular el botón
 no existe y los demás quedaron donde estaban.
+
+**183. En celular, el selector de idioma ya no ocupa un renglón propio.**
+En cada proyecto ahora va **a la derecha del subtítulo violeta**, contra el
+borde de la pantalla y centrado en el alto del subtítulo, tenga una línea o
+cinco. El subtítulo le respeta el lugar y baja de línea si no entra.
+
+Para que armonice:
+
+- El selector pasó de **111×54** a **85×28** píxeles. Se ve chico, pero el
+  dedo sigue teniendo unos 46px de alto para acertarle: hay una zona
+  invisible alrededor.
+- El subtítulo pasó de **18 a 16px** de letra en un celular común, con las
+  líneas repartidas parejas.
+- El texto del proyecto ahora empieza **unos 65px más arriba** (en Lumia, a
+  390px de ancho: antes 193, ahora 129).
+
+En **Sobre mí** quedó en la fila del título, a la derecha, un poco más
+grande (105×34) para acompañarlo.
+
+Y hay uno **nuevo arriba del reel**, entre los links y el video. No empuja
+nada: el reel, la barra de volumen y "See Projects" quedaron exactamente
+donde estaban. Se separa más o menos del video según el alto de pantalla.
+
+Medido en 8 tamaños (de 320×568 a una tablet, y celular acostado), en los
+dos idiomas y en los 10 proyectos: el selector queda centrado en el
+subtítulo (0px de diferencia), a 12px de él, y no se encima con nada. En
+pantallas muy angostas (320px) el subtítulo más largo, el de Rèport en
+castellano, llega a 6 líneas; a 390px, a 5.
+
+En computadora no cambió nada.

@@ -1049,8 +1049,8 @@
        - Escritorio: uno solo, en la barra de arriba, entre el volumen y
          el nombre. Los de cada bloque se esconden (ver .lang-switch en
          css/style.css).
-       - Celular: el de cada bloque, en el lugar donde estaba la etiqueta
-         del idioma -- arriba del texto y alineado a la izquierda. El de
+       - Celular: uno arriba del reel; en cada proyecto, a la derecha del
+         subtitulo violeta; y en Sobre mi, a la derecha del titulo. El de
          la barra no se ve: esa barra es angosta y ya tiene los links.
 
      Los selectores se arman desde JavaScript y no a mano en el HTML
@@ -1177,12 +1177,37 @@
     langGroups.forEach(function (g) { g.show(from, code); });
   }
 
+  /* Donde va el selector de cada bloque (solo se ve en celular). No va
+     pegado al texto que cambia sino en el renglon de arriba, para no
+     ocupar un renglon propio:
+       - Proyectos: en una fila con el subtitulo violeta, a su derecha y
+         centrado en su alto, tenga una linea o cinco. La fila se arma
+         aca; en escritorio es como si no existiera (display:contents).
+       - Sobre mi: en la fila del titulo, contra el borde derecho. */
+  function placeBlockSwitch(group) {
+    var swap = buildLangSwitch().el;
+    var info = group.closest(".project__info");
+    var role = info && info.querySelector(".project__role");
+    if (role) {
+      var row = document.createElement("div");
+      row.className = "project__role-row";
+      role.parentNode.insertBefore(row, role);
+      row.appendChild(role);
+      row.appendChild(swap);
+      return;
+    }
+    var about = group.closest("#about");
+    var head = about && about.querySelector(".page__head");
+    if (head) head.appendChild(swap);
+    else group.insertBefore(swap, group.firstChild);
+  }
+
   Array.prototype.slice.call(document.querySelectorAll(".project__text, .about__cols"))
     .forEach(function (group) {
       var blocks = Array.prototype.slice.call(group.querySelectorAll(".lang[data-lang]"));
       if (blocks.length < 2) return;
 
-      group.insertBefore(buildLangSwitch().el, group.firstChild);
+      placeBlockSwitch(group);
 
       var animating = false;
       var settleTimer = null;
@@ -1289,6 +1314,15 @@
          lee perfecto. */
       showOnly(siteLang);
     });
+
+  /* El de arriba del reel (solo celular), entre los links y el video. */
+  var heroFrameEl = document.querySelector(".hero__frame");
+  if (heroFrameEl) {
+    var heroLangRow = document.createElement("div");
+    heroLangRow.className = "hero__lang-row";
+    heroLangRow.appendChild(buildLangSwitch("lang-switch--hero").el);
+    heroFrameEl.parentNode.insertBefore(heroLangRow, heroFrameEl);
+  }
 
   /* El selector del header. Va pegado al control de volumen, que es el
      que ya esta a la izquierda del nombre -- y asi los dos controles del
