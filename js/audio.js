@@ -33,6 +33,18 @@
   var sliders = Array.prototype.slice.call(document.querySelectorAll(".audio-control__level"));
   if (!toggles.length || !sliders.length) return;
 
+  /* IPHONE Y IPAD: SOLO BOTON, SIN BARRA.
+     Apple no deja que una pagina cambie el volumen de un video (se maneja
+     con los botones del telefono). La unica forma de que una barra
+     regulara era pasar el sonido por el motor de audio del navegador
+     (Web Audio), y eso frenaba la imagen al prender el sonido. Asi que
+     ahi el sonido sale directo del video (ver js/player.js) y la barra no
+     se muestra (".sin-barra" en css/style.css). */
+  if (/iP(hone|ad|od)/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    document.documentElement.classList.add("sin-barra");
+  }
+
   var state = { muted: true, volume: 0.8 };
 
   try {
@@ -43,20 +55,6 @@
   } catch (e) { /* localStorage no disponible: seguimos con los valores por defecto */ }
 
   var listeners = [];
-
-  /* EN IPHONE, PRIMERO SOLO EL BOTON.
-
-     iOS deja prender el sonido con un toque, pero no con un arrastre: si
-     lo primero que hacia la persona era mover la barra, no sonaba. Asi
-     que al entrar se ve solo el boton, en el centro; al tocarlo se corre
-     a su lugar y aparece la barra (ver ".is-solo-boton" en
-     css/style.css). */
-  var soloBoton = null;
-  if (/iP(hone|ad|od)/.test(navigator.userAgent) ||
-      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
-    soloBoton = document.querySelector(".audio-control--hero");
-    if (soloBoton) soloBoton.classList.add("is-solo-boton");
-  }
 
   /* Guardar el volumen elegido, pero con freno.
 
@@ -81,14 +79,6 @@
   }
 
   function paint() {
-    /* Apenas hay sonido, la barra aparece y ya no se vuelve a esconder. */
-    if (soloBoton && !state.muted) {
-      var fila = soloBoton;
-      fila.classList.add("is-abriendo");
-      setTimeout(function () { fila.classList.remove("is-abriendo"); }, 550);
-      fila.classList.remove("is-solo-boton");
-      soloBoton = null;
-    }
     toggles.forEach(function (toggle) {
       toggle.setAttribute("aria-pressed", String(!state.muted));
       toggle.setAttribute("aria-label", state.muted ? "Turn on site sound" : "Mute site sound");
@@ -139,21 +129,7 @@
   };
 
   toggles.forEach(function (toggle) {
-    /* En iPhone, arrastrar la barra marca el sonido como prendido pero el
-       telefono no lo deja salir (solo acepta un toque). Si asi como esta
-       se toca el boton, lo que la persona quiere es ESCUCHAR: se destraba
-       en vez de silenciar. Se mira al apoyar el dedo, antes de que ese
-       mismo toque despierte el motor de audio. */
-    var trabado = false;
-    toggle.addEventListener("pointerdown", function () {
-      var bus = window.AudioBus;
-      trabado = !state.muted && !!(bus.sinSalida && bus.sinSalida());
-    });
     toggle.addEventListener("click", function () {
-      /* Si este toque va a PRENDER el sonido, que entre de a poco. */
-      var bus = window.AudioBus;
-      if ((trabado || state.muted) && bus.entradaSuave) bus.entradaSuave();
-      if (trabado) { trabado = false; window.AudioBus.destrabar(); return; }
       window.AudioBus.setMuted(!state.muted);
     });
   });

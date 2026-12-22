@@ -2498,3 +2498,15 @@ imagen. Se suman para probar: avisarle al iPhone desde la carga que la
 página va a sonar (4 y 5), y volver a la placa del principio al prender el
 sonido, donde la imagen casi no cambia durante 2,2 s y un freno no se ve
 (6). El portfolio no cambió.
+
+**193. En iPhone, sonido directo del video y solo el botón.**
+Elegido en la página de prueba (opción 3): no frena la imagen ni hace tic.
+
+- En iPhone y iPad el reel ya no pasa por el motor de audio del navegador.
+- Se ve solo el botón, en el centro. Sin barra, porque Apple no deja que la
+  página cambie el volumen: se regula con los botones del teléfono.
+- El doble toque sobre el botón no hace zoom.
+- Se sacó todo lo agregado entre los puntos 185 y 190 y se borró
+  `/prueba/`.
+
+Android y compu quedan como en el punto 184, con su barra.

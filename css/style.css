@@ -902,7 +902,7 @@ p { text-wrap: pretty; }
      con el dedo. Entra junto con el boton hasta en las pantallas mas
      angostas: a 320px de ancho son 44 del boton + 12 de separacion + 205
      de barra = 261 de 320. */
-  width: var(--largo);
+  width: min(260px, 64vw);
 }
 /* Riel un poco mas grueso que el del header (6px). El area que responde
    al dedo siempre fue toda la altura del control (44px), pero la linea
@@ -914,51 +914,12 @@ p { text-wrap: pretty; }
 /* La bolita se centra sola sobre el riel: (alto del riel - alto de la
    bolita) / 2, o sea (9 - 16) / 2. */
 .audio-control--hero .audio-control__level::-webkit-slider-thumb { margin-top: -3.5px; }
-/* IPHONE, ANTES DEL PRIMER TOQUE: solo el boton, centrado (la clase la
-   pone js/audio.js). Al tocarlo se corre a su lugar de siempre y la barra
-   crece desde el.
-
-   Se anima SOLO con "translate", "scale" y "opacity": el telefono los
-   mueve sin recalcular la pagina. Animar el ancho, que era lo anterior,
-   la recalculaba en cada cuadro y se veia a los saltos.
-
-   "translate" y no "transform" porque el boton apagado ya usa transform
-   para vibrar (toggle-attention): asi las dos cosas se suman. */
-.audio-control--hero {
-  --largo: min(260px, 64vw);                  /* el ancho de la barra */
-  --corrido: calc((var(--sp-3) + var(--largo)) / 2);  /* boton -> centro */
-}
-.audio-control--hero .audio-control__toggle {
-  transition: translate 500ms cubic-bezier(.4,0,.2,1);
-}
-.audio-control--hero .audio-control__level {
-  transform-origin: left center;
-  transition: translate 500ms cubic-bezier(.4,0,.2,1),
-              scale 500ms cubic-bezier(.4,0,.2,1),
-              opacity 350ms ease 100ms;
-}
-.audio-control--hero.is-solo-boton .audio-control__toggle {
-  translate: var(--corrido) 0;
-  transition: none;
-}
-.audio-control--hero.is-solo-boton .audio-control__level {
-  translate: var(--corrido) 0;
-  scale: 0 1;
-  opacity: 0;
-  visibility: hidden;
-  transition: none;
-}
-.audio-control--hero.is-solo-boton > *,
-.audio-control--hero.is-abriendo > * { will-change: translate, scale; }
-/* Mientras se abre no recibe toques: el segundo de un doble toque caia
-   sobre la barra recien aparecida y cambiaba el volumen. */
-.audio-control--hero.is-abriendo > * { pointer-events: none; }
+/* iPhone y iPad: sin barra, queda el boton solo (y centrado, porque la
+   fila ya esta centrada). El porque esta en js/audio.js. */
+html.sin-barra .audio-control__level,
+html.sin-barra .player__volume-pop { display: none; }
 /* Que el doble toque sobre el boton no haga zoom en la pagina. */
 .hero__audio-row { touch-action: manipulation; }
-@media (prefers-reduced-motion: reduce) {
-  .audio-control--hero .audio-control__toggle,
-  .audio-control--hero .audio-control__level { transition: none; }
-}
 
 
 /* ==========================================================================

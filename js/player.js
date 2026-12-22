@@ -89,18 +89,15 @@
   var FADE_S = 0.1;
   var FADE_MS = FADE_S * 1000;
 
-  /* Al PRENDER el sonido con el boton en el celular, la entrada es un poco
-     mas larga y arranca un instante despues, para que no haga "tic". */
-  var ENTRADA_ESPERA_S = 0.06;
-  var ENTRADA_S = 0.35;
-  var entrando = false;
-  var entrandoTimer = null;
-
   var AudioCtx = window.AudioContext || window.webkitAudioContext;
   var audioCtx = null;
   /* elemento -> su control de ganancia (o null si no se pudo enchufar).
      Es un WeakMap para no dejar vivo un <video> que ya no esta. */
-  var gains = (AudioCtx && window.WeakMap) ? new WeakMap() : null;
+  /* En iPhone y iPad ("sin-barra", lo marca js/audio.js) no se enchufa
+     nada al motor de audio: el sonido sale del propio video, que no frena
+     la imagen ni hace tic. */
+  var sinMotor = document.documentElement.classList.contains("sin-barra");
+  var gains = (AudioCtx && window.WeakMap && !sinMotor) ? new WeakMap() : null;
   var stopTimers = window.WeakMap ? new WeakMap() : null;
 
   /* El navegador arranca el motor de audio "suspendido" hasta que la
@@ -140,13 +137,9 @@
       if (audioCtx.state !== "suspended") soltarVigia();
     };
     var soltarVigia = function () {
-      document.removeEventListener("pointerup", despertar, true);
       document.removeEventListener("touchend", despertar, true);
       document.removeEventListener("click", despertar, true);
     };
-    /* pointerup: otro aviso de "levante el dedo". En iPhone no esta
-       asegurado que alguno cuente despues de arrastrar; se prueban todos. */
-    document.addEventListener("pointerup", despertar, true);
     document.addEventListener("touchend", despertar, true);
     document.addEventListener("click", despertar, true);
   })();
@@ -202,12 +195,9 @@
        Si algun dia se lo quiere volver a probar, la sonda que mide las
        dos formas esta en el historial de esta sesion. */
     var v = p.value;
-    var suave = entrando && to > 0;
-    var desde = now + (suave ? ENTRADA_ESPERA_S : 0);
     p.cancelScheduledValues(now);
     p.setValueAtTime(v, now);
-    if (suave) p.setValueAtTime(v, desde);
-    p.linearRampToValueAtTime(to, desde + (suave ? ENTRADA_S : FADE_S));
+    p.linearRampToValueAtTime(to, now + FADE_S);
   }
 
   function clearStop(el) {
@@ -418,28 +408,6 @@
   }
 
   if (window.AudioBus) {
-    /* Para el boton de sonido (ver js/audio.js): "sin salida" es que el
-       sonido figura prendido pero el motor de audio no arranco. */
-    window.AudioBus.sinSalida = function () {
-      return !!audioCtx && audioCtx.state !== "running";
-    };
-    window.AudioBus.entradaSuave = function () {
-      if (!isTouch) return;
-      entrando = true;
-      clearTimeout(entrandoTimer);
-      entrandoTimer = setTimeout(function () { entrando = false; }, 600);
-    };
-    window.AudioBus.destrabar = function () {
-      resumeCtx();
-      if (focused) {
-        if (focused.paused) {
-          var p = focused.play();
-          if (p && p.catch) p.catch(function () {});
-        }
-        applyAudio(focused, true);
-      }
-    };
-
     window.AudioBus.subscribe(function (state) {
       /* Prender el sonido es un click de verdad, que es lo que el
          navegador pide para dejar arrancar el motor de audio. */
