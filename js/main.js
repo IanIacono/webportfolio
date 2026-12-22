@@ -74,6 +74,12 @@
       var active = page === next;
       page.hidden = !active;
       page.classList.toggle("is-active", active);
+      /* La marca de la animacion de entrada se saca al irse. Si queda
+         puesta, el navegador la REPITE cada vez que la seccion vuelve a
+         mostrarse: el proyecto al que se habia entrado desde una tarjeta
+         se volvia a fundir cada vez que se pasaba por el con las flechas,
+         y los demas no. */
+      if (!active) page.classList.remove("page-enter");
     });
 
     /* Mini animacion de entrada: la pagina que se acaba de mostrar aparece
@@ -1010,6 +1016,31 @@
     wasOnProject = onProject;
   });
 
+  /* TITULOS DE PROYECTO EN UN SOLO RENGLON (solo celular).
+     El subtitulo y el selector de idioma tienen que caer a la misma altura
+     en los diez proyectos. Un titulo que se parte en dos renglones ("Te Lo
+     Aseguro | Analipsis") empuja todo un renglon para abajo, asi que al que
+     no entra se le achica la letra lo justo. El alto del renglon no cambia
+     (lo fija el CSS), o sea que lo de abajo no se mueve.
+     Se mide recien con la seccion a la vista: escondida mide cero. */
+  var narrowScreen = window.matchMedia("(max-width: 900px)");
+  function fitProjectTitle() {
+    var title = document.querySelector("main > .page:not([hidden]) h1.project__title");
+    if (!title) return;
+    title.style.fontSize = "";
+    title.style.whiteSpace = "";
+    if (!narrowScreen.matches) return;
+    title.style.whiteSpace = "nowrap";
+    var size = parseFloat(getComputedStyle(title).fontSize);
+    if (title.scrollWidth > title.clientWidth) {
+      title.style.fontSize = Math.floor(size * title.clientWidth / title.scrollWidth * 10) / 10 + "px";
+    }
+  }
+  document.addEventListener("page:change", fitProjectTitle);
+  window.addEventListener("resize", fitProjectTitle);
+  /* La primera medida puede haber sido con la letra de reemplazo. */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitProjectTitle);
+
   /* El "recien la tocaste": la flecha se achica mientras el dedo esta
      apoyado. Va al TOCAR y no al soltar, porque al soltar ya cambiaste de
      proyecto y estas flechas ya no estan en pantalla -- nadie llegaria a
@@ -1049,7 +1080,8 @@
        - Escritorio: uno solo, en la barra de arriba, entre el volumen y
          el nombre. Los de cada bloque se esconden (ver .lang-switch en
          css/style.css).
-       - Celular: uno arriba del reel; en cada proyecto, a la derecha del
+       - Celular: uno debajo de la barra de volumen del inicio; en cada
+         proyecto, a la derecha del
          subtitulo violeta; y en Sobre mi, a la derecha del titulo. El de
          la barra no se ve: esa barra es angosta y ya tiene los links.
 
@@ -1315,13 +1347,13 @@
       showOnly(siteLang);
     });
 
-  /* El de arriba del reel (solo celular), entre los links y el video. */
-  var heroFrameEl = document.querySelector(".hero__frame");
-  if (heroFrameEl) {
+  /* El del inicio (solo celular), debajo de la barra de volumen. */
+  var heroAudioRow = document.querySelector(".hero__audio-row");
+  if (heroAudioRow) {
     var heroLangRow = document.createElement("div");
     heroLangRow.className = "hero__lang-row";
     heroLangRow.appendChild(buildLangSwitch("lang-switch--hero").el);
-    heroFrameEl.parentNode.insertBefore(heroLangRow, heroFrameEl);
+    heroAudioRow.parentNode.insertBefore(heroLangRow, heroAudioRow.nextSibling);
   }
 
   /* El selector del header. Va pegado al control de volumen, que es el

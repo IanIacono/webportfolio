@@ -2368,3 +2368,26 @@ pantallas muy angostas (320px) el subtítulo más largo, el de Rèport en
 castellano, llega a 6 líneas; a 390px, a 5.
 
 En computadora no cambió nada.
+
+**184. Switch de idioma debajo del volumen, a la misma altura en todos los
+proyectos, y el fundido raro al pasar de proyecto.**
+
+Todo lo de los selectores es **solo celular**.
+
+- En el inicio, el selector pasó de arriba del reel a **debajo de la barra
+  de volumen**, y creció de 85×28 a **105×34**. Para que entre sin pisar
+  "See Projects", en pantallas bajas el reel y la barra suben un poco.
+- En los proyectos ahora se alinea con el **borde de arriba** del subtítulo
+  (antes, con el centro). Para que caiga en el mismo lugar en los diez,
+  había otro problema: "Te Lo Aseguro | Analipsis" se partía en dos
+  renglones y empujaba todo hacia abajo. Ahora un título que no entra se
+  achica lo justo (ese queda en 32px en vez de 36, en un celular de 390).
+  Medido: el selector está a la misma altura en los diez, en 10 tamaños de
+  pantalla y en los dos idiomas.
+
+**El fundido de The Carbon Case** (en celular y en compu) no era de ese
+proyecto: le pasaba al que hubieras abierto desde su tarjeta del inicio.
+Se quedaba marcado con la animación de entrada y la repetía cada vez que
+volvías a pasar por él con las flechas. Ahora la marca se saca al salir.
+Probado entrando por Carbon Case y por DDP, dando dos vueltas y media a
+los proyectos: ningún fundido.
