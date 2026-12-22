@@ -782,15 +782,27 @@ p { text-wrap: pretty; }
   /* Clave en celular. Sin esto el navegador tiene que adivinar, en cada
      toque, si el dedo va a scrollear la pagina o a mover la barra: se
      queda esperando unos milisegundos antes de decidir y, si interpreta
-     scroll, el arrastre se pierde entero. Por eso daba la sensacion de
-     que habia que agarrar la bolita justo: lo que fallaba no era la
-     punteria sino el gesto.
+     scroll, el arrastre se pierde entero. Por eso parecia que habia que
+     agarrar la bolita justo: lo que fallaba no era la punteria sino el
+     gesto.
 
-     "pan-y" le dice: el movimiento vertical es tuyo (la pagina sigue
-     scrolleando normal con el dedo apoyado aca), el horizontal es mio y
-     no lo discutas. Asi el arrastre agarra siempre, desde el primer
-     pixel y desde cualquier punto de la barra. */
-  touch-action: pan-y;
+     "none" le dice: de este control no salen gestos de scroll, ni
+     verticales ni horizontales; todo lo que pase aca adentro lo maneja
+     el sitio.
+
+     Antes decia "pan-y", que dejaba el movimiento vertical en manos del
+     navegador para no perder el scroll de la pagina. Pero nadie arrastra
+     en linea perfectamente recta: al mover el dedo de costado siempre se
+     va un poco para arriba o para abajo, y en cuanto ese desvio pasaba
+     el umbral, el navegador decidia "esto es scroll", se quedaba con el
+     gesto y cortaba el arrastre a la mitad. De ahi que a veces saliera
+     perfecto y otras se interrumpiera sin motivo aparente.
+
+     Lo que se pierde: apoyando el dedo justo sobre la barra (una franja
+     de 44px) ya no se scrollea la pagina. Es una concesion barata --
+     es un control, no una zona de lectura, y tiene toda la pagina
+     alrededor para scrollear. */
+  touch-action: none;
   /* Sin esto, al tocar la barra el navegador le pinta encima un recuadro
      gris translucido de "esto fue tocado" (el ancho entero del control,
      44px de alto): se ve como si se hubiera seleccionado algo. En un

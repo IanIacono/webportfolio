@@ -2249,3 +2249,29 @@ reales). Entrar a un proyecto y volver también deja todo como estaba.
 Lo probé en celular y en computadora, con dedo, con mouse y con teclado
 (las flechas siguen regulando el volumen, que es importante para quien
 no usa mouse).
+
+**180. El arrastre de la barra ya no se corta si el dedo se va para arriba o abajo.**
+Esto era culpa de una decisión mía del punto anterior. Cuando arreglé el
+arrastre le dije al navegador: "el movimiento horizontal sobre la barra
+es mío, pero el vertical es tuyo" — para no perder el scroll de la
+página con el dedo apoyado ahí.
+
+El problema es que nadie arrastra en línea perfectamente recta. Al mover
+el dedo de costado siempre se va un poco para arriba o para abajo, y en
+cuanto ese desvío pasaba cierto umbral, el navegador decidía "esto es
+scroll", se quedaba con el gesto y cortaba el arrastre a la mitad. De
+ahí que a veces saliera perfecto y otras se interrumpiera sin motivo
+aparente.
+
+Ahora de la barra no sale ningún gesto de scroll: todo lo que pase ahí
+adentro lo maneja el sitio. Probado con un arrastre en diagonal, con el
+dedo zigzagueando hasta 40px para arriba y para abajo mientras cruza la
+barra: el volumen sube parejo de 0,16 a 0,98 sin cortarse una sola vez,
+y la página no se mueve ni un píxel.
+
+Lo que se pierde: apoyando el dedo justo sobre la barra —una franja de
+44px— ya no se scrollea la página. Es barato: es un control, no una zona
+de lectura, y tenés toda la pantalla alrededor para scrollear.
+Verificado que afuera de la barra la página scrollea normal, y que en
+computadora la rueda del mouse encima de la barra sigue scrolleando como
+siempre.
