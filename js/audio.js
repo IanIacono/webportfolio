@@ -117,7 +117,18 @@
   };
 
   toggles.forEach(function (toggle) {
+    /* En iPhone, arrastrar la barra marca el sonido como prendido pero el
+       telefono no lo deja salir (solo acepta un toque). Si asi como esta
+       se toca el boton, lo que la persona quiere es ESCUCHAR: se destraba
+       en vez de silenciar. Se mira al apoyar el dedo, antes de que ese
+       mismo toque despierte el motor de audio. */
+    var trabado = false;
+    toggle.addEventListener("pointerdown", function () {
+      var bus = window.AudioBus;
+      trabado = !state.muted && !!(bus.sinSalida && bus.sinSalida());
+    });
     toggle.addEventListener("click", function () {
+      if (trabado) { trabado = false; window.AudioBus.destrabar(); return; }
       window.AudioBus.setMuted(!state.muted);
     });
   });

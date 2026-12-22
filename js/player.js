@@ -133,9 +133,13 @@
       if (audioCtx.state !== "suspended") soltarVigia();
     };
     var soltarVigia = function () {
+      document.removeEventListener("pointerup", despertar, true);
       document.removeEventListener("touchend", despertar, true);
       document.removeEventListener("click", despertar, true);
     };
+    /* pointerup: otro aviso de "levante el dedo". En iPhone no esta
+       asegurado que alguno cuente despues de arrastrar; se prueban todos. */
+    document.addEventListener("pointerup", despertar, true);
     document.addEventListener("touchend", despertar, true);
     document.addEventListener("click", despertar, true);
   })();
@@ -404,6 +408,22 @@
   }
 
   if (window.AudioBus) {
+    /* Para el boton de sonido (ver js/audio.js): "sin salida" es que el
+       sonido figura prendido pero el motor de audio no arranco. */
+    window.AudioBus.sinSalida = function () {
+      return !!audioCtx && audioCtx.state !== "running";
+    };
+    window.AudioBus.destrabar = function () {
+      resumeCtx();
+      if (focused) {
+        if (focused.paused) {
+          var p = focused.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+        applyAudio(focused, true);
+      }
+    };
+
     window.AudioBus.subscribe(function (state) {
       /* Prender el sonido es un click de verdad, que es lo que el
          navegador pide para dejar arrancar el motor de audio. */

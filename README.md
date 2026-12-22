@@ -2448,3 +2448,15 @@ sin salto de la placa y con la barra regulando el volumen.
 Sigue pendiente lo que se quería arreglar: al subir la barra apenas carga,
 puede tardar en sonar. Dato medido en el archivo: el reel no tiene sonido
 audible en sus primeros 2 segundos (la placa con el nombre).
+
+**188. El botón de sonido ya no silencia cuando querés escuchar.**
+En iPhone, al mover la barra apenas carga la página el sonido figuraba
+prendido pero no salía; el primer toque en el botón lo apagaba y recién el
+segundo lo hacía sonar. Ahora, si está en ese estado, **el primer toque lo
+hace sonar**. No cambió nada a la vista, y en Android y compu la barra y
+el botón funcionan como antes.
+
+Sobre el arrastre: se sumó un segundo intento de despertar el audio al
+levantar el dedo, pero según un problema de Safari reportado y sin
+resolver (WebKit 212117), iOS no permite activar sonido con un arrastre,
+solo con un toque. **Sin probar en un iPhone de verdad.**
