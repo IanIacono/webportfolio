@@ -26,7 +26,10 @@
      reflejan y controlan el mismo estado, asi que se buscan TODOS los
      botones y TODAS las barras, sin importar donde viven. Si se agrega
      otro control en cualquier parte del HTML, queda sincronizado solo. */
-  var toggles = Array.prototype.slice.call(document.querySelectorAll(".audio-control__toggle"));
+  /* ".player__volume-btn" es el boton de volumen de adentro del reel: hace
+     lo mismo que los otros pero se ve como los botones del video, por eso
+     no lleva la clase .audio-control__toggle (que trae otro estilo). */
+  var toggles = Array.prototype.slice.call(document.querySelectorAll(".audio-control__toggle, .player__volume-btn"));
   var sliders = Array.prototype.slice.call(document.querySelectorAll(".audio-control__level"));
   if (!toggles.length || !sliders.length) return;
 
@@ -141,15 +144,19 @@
        llegando aunque el dedo se vaya fuera de la barra, que es lo que
        pasa siempre que uno arrastra rapido. */
     var THUMB = 16; /* ancho de la bolita, igual que en el CSS */
+    /* La barra de adentro del reel esta parada: ahi se mide de abajo
+       hacia arriba. */
+    var vertical = slider.getAttribute("aria-orientation") === "vertical";
     var desdeElDedo = function (e) {
       var r = slider.getBoundingClientRect();
       /* El recorrido util no es todo el ancho: la bolita no puede salirse
          del riel, asi que su centro va de THUMB/2 a (ancho - THUMB/2).
          Sin descontarlo, el dedo y la bolita quedan corridos hasta 8px
          en las puntas. */
-      var util = r.width - THUMB;
+      var util = (vertical ? r.height : r.width) - THUMB;
       if (util <= 0) return;
-      var k = (e.clientX - r.left - THUMB / 2) / util;
+      var recorrido = vertical ? r.bottom - e.clientY : e.clientX - r.left;
+      var k = (recorrido - THUMB / 2) / util;
       if (k < 0) k = 0;
       if (k > 1) k = 1;
       window.AudioBus.setVolume(k);
@@ -158,6 +165,9 @@
     slider.addEventListener("pointerdown", function (e) {
       if (e.button != null && e.button > 0) return; /* click derecho, no */
       try { slider.setPointerCapture(e.pointerId); } catch (err) {}
+      /* Para que la barra del reel no se cierre a mitad de un arrastre
+         aunque el mouse se vaya afuera (ver css/style.css). */
+      slider.classList.add("is-dragging");
       desdeElDedo(e);
       /* Corta el comportamiento nativo (que es el que no sirve en iPhone)
          y de paso evita que al tocar quede el recuadro de seleccion. */
@@ -193,6 +203,9 @@
          no cambia nada. */
       notify();
     };
+    slider.addEventListener("lostpointercapture", function () {
+      slider.classList.remove("is-dragging");
+    });
     slider.addEventListener("pointerup", soltar);
     slider.addEventListener("pointercancel", soltar);
     slider.addEventListener("touchend", function () { notify(); });

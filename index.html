@@ -236,6 +236,25 @@
               <input type="range" class="player__scrub" min="0" max="1000" value="0" step="1"
                      aria-label="Video timeline">
               <span class="player__time" aria-hidden="true">0:00 / 0:00</span>
+              <!-- VOLUMEN DENTRO DEL REEL (solo compu, con mouse).
+                   Al pasar el mouse por el boton sale hacia arriba la misma
+                   barra del header, parada. No es un volumen aparte: es otra
+                   copia del mismo control, asi que mover uno mueve el otro
+                   (ver js/audio.js). La barra es una .audio-control__level
+                   comun, girada 90 grados desde el CSS;
+                   "aria-orientation" le avisa a audio.js que mida el dedo o
+                   el mouse de abajo hacia arriba. -->
+              <div class="player__volume">
+                <button type="button" class="player__volume-btn" aria-pressed="false" aria-label="Turn on site sound">
+                  <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg>
+                </button>
+                <div class="player__volume-pop">
+                  <div class="player__volume-box">
+                    <input type="range" class="audio-control__level" min="0" max="100" value="80" step="1"
+                           aria-label="Site volume" aria-orientation="vertical" style="--level-num:80">
+                  </div>
+                </div>
+              </div>
               <button type="button" class="player__fullscreen" data-hero-fullscreen aria-pressed="false" aria-label="Fullscreen">
                 <svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="icon-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
               </button>

@@ -2312,3 +2312,29 @@ Con el arreglo puesto, en esa misma simulación: al apoyar el dedo el
 motor está dormido, al arrastrar sigue dormido, y **al soltar despierta
 con la ganancia ya en 0,767, igual que la barra**. Esa prueba queda para
 la próxima vez que toquemos audio.
+
+**182. Volumen también adentro del reel.**
+Entre los botones del video hay uno nuevo, a la izquierda del de pantalla
+completa. Al pasarle el mouse sale **hacia arriba** la misma barra del
+header, parada; el click en el botón silencia o activa.
+
+No es un volumen aparte: es otra copia del mismo control. Mover una barra
+mueve la otra, y lo mismo con los botones. Está pensado para quien va a
+buscar el volumen en el video y no mira arriba — y de paso cubre dos casos
+donde antes no había ningún control a la vista: en ventanas de menos de
+1360px de ancho, arriba de todo del inicio (la barra del header recién
+aparece al scrollear), y en pantalla completa.
+
+El botón se ve como los otros del video (no titila como el del header). La
+barra tiene un fondo oscuro propio, porque sobre una escena blanca del reel
+el tramo vacío se perdía.
+
+**Solo aparece en compu con mouse** (más de 900px). En celular ya está la
+barra debajo del video, y sin mouse no hay forma de "pasar por arriba". En
+una tablet táctil tampoco aparece.
+
+Probado en 1440×900, 1000×600 y 901×500, también en pantalla completa:
+arrastrando en la barra nueva el volumen real del reel pasó de 70% a 30% y
+el video siguió andando; las tres barras marcan siempre lo mismo; con el
+teclado se llega con Tab y se regula con las flechas. En celular el botón
+no existe y los demás quedaron donde estaban.

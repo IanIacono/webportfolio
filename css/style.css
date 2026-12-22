@@ -2235,7 +2235,8 @@ p { text-wrap: pretty; }
 }
 
 .player__playpause,
-.player__fullscreen {
+.player__fullscreen,
+.player__volume-btn {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -2256,14 +2257,16 @@ p { text-wrap: pretty; }
               box-shadow var(--dur) var(--ease);
 }
 .player__playpause:hover,
-.player__fullscreen:hover {
+.player__fullscreen:hover,
+.player__volume:hover .player__volume-btn {
   background: var(--c-text);
   border-color: var(--c-text);
   color: #0a0910;
   box-shadow: 0 0 22px -1px color-mix(in srgb, var(--c-accent) 85%, transparent);
 }
 .player__playpause svg,
-.player__fullscreen svg { width: 15px; height: 15px; pointer-events: none; }
+.player__fullscreen svg,
+.player__volume-btn svg { width: 15px; height: 15px; pointer-events: none; }
 .player__playpause .icon-play { display: none; }
 .player__playpause[aria-pressed="false"] .icon-play  { display: block; }
 .player__playpause[aria-pressed="false"] .icon-pause { display: none; }
@@ -2271,6 +2274,85 @@ p { text-wrap: pretty; }
 .player__fullscreen .icon-compress { display: none; }
 .player__fullscreen[aria-pressed="true"] .icon-expand   { display: none; }
 .player__fullscreen[aria-pressed="true"] .icon-compress { display: block; }
+
+.player__volume-btn .icon-on { display: none; }
+.player__volume-btn[aria-pressed="true"] .icon-on  { display: block; }
+.player__volume-btn[aria-pressed="true"] .icon-off { display: none; }
+
+/* Volumen dentro del reel: solo en compu y con mouse. En celular ya esta
+   la barra debajo del video, y sin mouse no hay forma de "pasar por
+   arriba" del boton para abrirla. */
+.player__volume { display: none; }
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  .player__volume {
+    display: block;
+    position: relative;
+    flex: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+/* El globo que sale hacia arriba. El padding de abajo es el "puente" entre
+   el boton y la barra: sin el, al subir el mouse habria un hueco y se
+   cerraria antes de llegar. Los .15s de demora al cerrar perdonan que el
+   mouse se salga un poquito. */
+.player__volume-pop {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding-bottom: var(--sp-2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity var(--dur) var(--ease) .15s,
+              transform var(--dur) var(--ease) .15s,
+              visibility 0s linear calc(var(--dur) + .15s);
+}
+.player__volume-box {
+  position: relative;
+  width: var(--tap);
+  height: 136px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--r-full);
+  /* Mas oscuro que los botones: sobre una escena blanca del reel, con menos
+     que esto el tramo vacio de la barra no se distingue. */
+  background: rgba(10,9,16,.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+/* Es la misma barra del header, girada: asi el color, el brillo y la
+   bolita quedan identicos sin escribirlos dos veces. */
+.player__volume .audio-control__level {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 116px;
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.player__volume:hover .player__volume-pop {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+/* Lo mismo al llegar con el teclado, y mientras se arrastra (aunque el
+   mouse se haya ido). Van en reglas aparte porque un navegador viejo que
+   no entienda ":has" descarta la regla entera. */
+.player__volume:has(:focus-visible) .player__volume-pop {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+.player__volume:has(.is-dragging) .player__volume-pop {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+.player__controls:has(.is-dragging) { opacity: 1; transform: translateY(0); }
 
 /* Linea de tiempo: es un <input type="range"> real, asi anda con el teclado */
 .player__scrub {
