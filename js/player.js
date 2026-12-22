@@ -852,9 +852,19 @@
         return;
       }
 
-      var pending = [hero].concat(
-        isTouch ? [] : tileLinks.map(function (link) { return link.querySelector(".tile__video"); })
-      ).filter(Boolean);
+      /* Aca solo se espera al reel.
+
+         Antes esta lista tambien incluia los nueve videos de hover de las
+         tarjetas, y eso tenia dos costos: la primera visita descargaba
+         ~11,6 MB de mas (los nueve videos enteros, aunque el visitante no
+         pasara el mouse por ninguna tarjeta), y el cargador se quedaba en
+         pantalla hasta que TODOS estuvieran listos para reproducir.
+
+         Ahora cada vista previa se descarga recien cuando el mouse entra
+         en su tarjeta -- ver load() dentro de enter(), mas arriba -- y en
+         pantallas tactiles no se descarga ninguna, porque ahi no existe el
+         hover y ese enter() corta antes de pedir el archivo. */
+      var pending = [hero].filter(Boolean);
       var total = pending.length;
       var ready = 0;
       var revealed = false;

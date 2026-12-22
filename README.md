@@ -2109,3 +2109,40 @@ ninguno. Lo único que no cambia, y a propósito, es:
 - **"Showreel"**, que dejé como está porque es el término que se usa en
   el rubro también en castellano. Si lo preferís como "Reel", decime.
 
+
+**175. La primera visita pesaba 40 MB y ahora pesa 27,5.**
+El sitio tenía una pantalla de carga que esperaba a que estuvieran
+listos el reel **y los nueve videos de vista previa de las tarjetas**
+antes de destaparse. O sea que cualquiera que entrara se bajaba los
+nueve enteros, aunque no pasara el mouse por ninguna tarjeta. Eran
+**11,6 MB** de más.
+
+Ahora la pantalla de carga espera solo al reel, y cada vista previa se
+descarga recién cuando el mouse entra en su tarjeta. Medido en
+escritorio: antes 40 MB y se pedían los once videos; ahora 27,5 MB y se
+piden dos (el reel y su fondo). Al pasar el mouse por una tarjeta, ese
+video —y solo ese— se baja y arranca. De regalo, el sitio aparece antes:
+ya no se queda esperando a que carguen los nueve.
+
+En **celular no se baja ninguno**, que era otra cosa que no tenía
+sentido: ahí no existe el hover, así que esos videos nunca se podían
+llegar a ver.
+
+**176. Recomprimí el video de The Carbon Case; los otros ocho no hacía falta.**
+Iba a hacer una pasada de compresión por los nueve videos de hover, pero
+al medirlos me encontré con que **ya estaban bien comprimidos**:
+recomprimir el video solo ahorraba un 5% en total, y en cinco de los
+nueve el archivo salía *más pesado* que el original.
+
+La única excepción real era **The Carbon Case**, que estaba exportado a
+845 kbps cuando sus ocho hermanos andan por los 280. Ese bajó de 2399 a
+1766 KB (**−27%**), con el audio copiado tal cual (verificado: el MD5
+del audio es idéntico al del original) y sin diferencia visible —comparé
+un cuadro de los dos al tamaño en que se ve en pantalla y no se
+distinguen.
+
+Queda una cosa sin tocar, que es decisión tuya: **los nueve tienen el
+audio a 317 kbps**, que para un preview de 480p es muy alto. En
+*Detrás del Puesto* el audio es el **79%** del archivo. Bajarlo a 192
+kbps ahorraría 1,8 MB más y en una prueba a ciegas no se nota, pero es
+tu audio y sos vos el que tiene el oído, así que no lo toqué.
