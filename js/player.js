@@ -103,8 +103,42 @@
   function resumeCtx() {
     if (!audioCtx || audioCtx.state !== "suspended") return;
     var p = audioCtx.resume();
-    if (p && p.catch) p.catch(function () {});
+    if (p && p.then) {
+      /* Despertar el motor es asincronico. Todo lo que se programe
+         mientras tanto se programa contra un reloj que todavia no corre,
+         asi que al volver en si el nivel puede haber quedado viejo: se
+         lo vuelve a aplicar una vez despierto. Es lo que evitaba que la
+         primera vez no se escuchara nada. */
+      p.then(function () {
+        if (focused) applyAudio(focused, true);
+      }).catch(function () {});
+    }
   }
+
+  /* RED DE SEGURIDAD PARA SAFARI.
+
+     Si el motor de audio quedo dormido porque se lo quiso despertar en
+     el momento equivocado, este vigia lo despierta en el primer final de
+     gesto de verdad que ocurra en la pagina -- un toque que se suelta o
+     un click, en cualquier lado. Se desengancha solo apenas lo logra.
+
+     Existe porque el costo de equivocarse es alto y silencioso: el sitio
+     se ve perfecto, la barra se mueve, y simplemente no sale sonido.
+     Mejor tener dos caminos para prenderlo que depender de uno. */
+  (function vigilarGesto() {
+    var despertar = function () {
+      if (!audioCtx) return;                  /* todavia no hay nada que despertar */
+      if (audioCtx.state !== "suspended") { soltarVigia(); return; }
+      resumeCtx();
+      if (audioCtx.state !== "suspended") soltarVigia();
+    };
+    var soltarVigia = function () {
+      document.removeEventListener("touchend", despertar, true);
+      document.removeEventListener("click", despertar, true);
+    };
+    document.addEventListener("touchend", despertar, true);
+    document.addEventListener("click", despertar, true);
+  })();
 
   function gainFor(el) {
     if (!gains) return null;
@@ -112,18 +146,25 @@
     var gain = null;
     try {
       if (!audioCtx) audioCtx = new AudioCtx();
+      /* El motor se arranca ACA, apenas se crea y todavia dentro del
+         gesto de la persona. Safari crea los AudioContext "suspendidos"
+         aunque sea en respuesta a un toque, y solo los deja arrancar si
+         se los despierta dentro de ese mismo gesto. */
+      resumeCtx();
+      /* OJO con el orden: el elemento se abre ANTES de enchufarlo al
+         grafo. Enchufar un <video> que en ese instante esta muteado hace
+         que WebKit meta silencio en el grafo, y desmutearlo despues no
+         siempre lo revive. Desde aca manda la ganancia, asi que el
+         elemento queda abierto del todo y sin mutear para siempre. */
+      el.volume = 1;
+      el.muted = false;
       var src = audioCtx.createMediaElementSource(el);
       gain = audioCtx.createGain();
-      /* Arranca en silencio: el primer hover lo sube con su rampa. Si
-         empezara en 1, enchufarlo seria justo el golpe que se evita. */
+      /* Arranca en silencio: la primera rampa lo sube. Si empezara en 1,
+         enchufarlo seria justo el golpe que se evita. */
       gain.gain.value = 0;
       src.connect(gain);
       gain.connect(audioCtx.destination);
-      /* Desde aca manda la ganancia: el elemento se deja abierto del todo
-         y sin mutear, si no estaria cortando el sonido antes de entrar al
-         grafo. */
-      el.volume = 1;
-      el.muted = false;
     } catch (e) {
       gain = null;
     }

@@ -2275,3 +2275,40 @@ de lectura, y tenés toda la pantalla alrededor para scrollear.
 Verificado que afuera de la barra la página scrollea normal, y que en
 computadora la rueda del mouse encima de la barra sigue scrolleando como
 siempre.
+
+**181. La primera vez que movías la barra, no sonaba. Arreglado.**
+Pasaba solo con la barra, nunca con el botón, y esa pista fue la que lo
+resolvió.
+
+iOS no deja que una página haga sonido hasta que la persona toca algo
+—para que ninguna web te sorprenda con audio—, pero no le sirve
+cualquier toque: el que vale es **soltar** el dedo, no apoyarlo. El
+botón funciona con un click, que es un toque completo, así que siempre
+anduvo. El arrastre de la barra, en cambio, arranca al apoyar el dedo, y
+ahí es donde el sitio intentaba prender el motor de audio: en el momento
+que iOS no acepta. Quedaba dormido, el primer arrastre no sonaba, y
+recién al segundo —ya con un toque completo encima— aparecía el sonido.
+
+Ahora el volumen se vuelve a aplicar también al terminar el gesto. Hubo
+que escuchar los tres finales posibles, porque no ocurren en el mismo
+orden y el primero de ellos todavía es demasiado temprano para Safari.
+Y por las dudas quedó una red de seguridad: si el motor quedara dormido
+igual, el primer toque completo en cualquier parte de la página lo
+despierta.
+
+De paso arreglé dos cosas del mismo tipo que encontré mirando: el video
+se enchufaba al motor de audio mientras todavía estaba silenciado (y
+WebKit en ese caso mete silencio en la cadena y no siempre la revive al
+desmutear), y el nivel no se volvía a aplicar cuando el motor terminaba
+de despertarse, que es una operación que tarda.
+
+**Sobre cómo lo probé, que acá importa.** Esto no se reproduce en el
+navegador que uso para verificar: Chrome no tiene esa regla de iOS, así
+que todo daba bien. Ya me había pasado lo mismo con el arrastre. Esta
+vez, en vez de confiar, **programé la regla de Safari** en el navegador
+de prueba —el motor nace dormido y solo despierta si se lo pide al
+soltar un dedo— y con eso el error apareció igual que en tu teléfono.
+Con el arreglo puesto, en esa misma simulación: al apoyar el dedo el
+motor está dormido, al arrastrar sigue dormido, y **al soltar despierta
+con la ganancia ya en 0,767, igual que la barra**. Esa prueba queda para
+la próxima vez que toquemos audio.

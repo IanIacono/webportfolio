@@ -174,9 +174,29 @@
 
     var soltar = function (e) {
       try { slider.releasePointerCapture(e.pointerId); } catch (err) {}
+      /* Y se vuelve a avisar el estado al soltar, aunque no haya
+         cambiado nada.
+
+         Es por iOS. Safari solo habilita el audio de una pagina dentro
+         de un gesto de la persona, pero no cualquiera: el que cuenta es
+         SOLTAR (touchend / click), no apoyar el dedo. Y el arrastre de
+         esta barra arranca al apoyar, asi que el motor de audio se
+         intentaba prender en el momento equivocado: quedaba dormido, y
+         el primer arrastre despues de cargar la pagina no sonaba. Recien
+         al segundo —ya con un toque completo encima— aparecia el sonido.
+
+         Por eso se vuelve a avisar al final del gesto. Y se escuchan
+         los tres finales posibles, porque no ocurren todos ni en el
+         mismo orden: "pointerup" llega ANTES que "touchend", asi que
+         por si solo seguiria siendo demasiado temprano para Safari.
+         Para todo lo demas esto es inofensivo: repetir el mismo estado
+         no cambia nada. */
+      notify();
     };
     slider.addEventListener("pointerup", soltar);
     slider.addEventListener("pointercancel", soltar);
+    slider.addEventListener("touchend", function () { notify(); });
+    slider.addEventListener("click", function () { notify(); });
   });
 
   paint();
