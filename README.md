@@ -2549,3 +2549,11 @@ Solo cambia la prueba.
 - En celular y tablet ya no hay barra: queda el botón, y el volumen se
   maneja con el teléfono. Sin barra no hace falta el motor de audio, así
   que el sonido sale directo del video, al 100%. En compu sigue la barra.
+
+**199. Prueba (`/prueba/`): botón que se hunde una sola vez, y sin botón de sonido abajo del reel.**
+Solo cambia la prueba.
+- El botón se hunde al apoyar el dedo y queda así; antes subía y volvía a
+  hundirse.
+- Entrando por la pantalla de entrada ya no hay botón de sonido debajo del
+  reel. Se deja solo para quien entra por el link directo a un proyecto,
+  que no ve esa pantalla.

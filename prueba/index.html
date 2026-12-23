@@ -103,13 +103,18 @@
       box-shadow: 0 0 32px -4px var(--c-accent); -webkit-tap-highlight-color: transparent;
       transition: transform .12s ease, background-color .12s ease, box-shadow .12s ease; }
     html.con-puerta .puerta__btn { display: inline-flex; }
-    /* Apretado: se hunde, se pone verde y queda asi; el parlante pasa a
-       "con sonido". */
-    .puerta__btn:active { transform: scale(.94); }
-    .puerta__btn.apretado { transform: scale(.94); background: #3ddc84; box-shadow: 0 0 28px -4px #3ddc84; }
+    /* Se hunde al apoyar el dedo y queda hundido; al soltar se pone verde y
+       el parlante pasa a "con sonido". Las clases las pone js/player.js: con
+       ":active" el iPhone lo soltaba y lo volvia a hundir. */
+    .puerta__btn.hundido, .puerta__btn.apretado { transform: scale(.94); }
+    .puerta__btn.apretado { background: #3ddc84; box-shadow: 0 0 28px -4px #3ddc84; }
     .puerta__btn .icon-on, .puerta__btn.apretado .icon-off { display: none; }
     .puerta__btn.apretado .icon-on { display: block; }
     .puerta__btn svg { width: 24px; height: 24px; flex: none; }
+    /* Ya entro con sonido: el boton de abajo del reel sobra. Si alguien
+       entra por el link directo a un proyecto (sin esta pantalla), se deja,
+       porque si no no tendria como prender el sonido. */
+    html.con-sonido .hero__audio-row { display: none; }
   </style>
 </head>
 

@@ -999,12 +999,17 @@
       if (enPuerta) {
         var boton = preloader.querySelector("[data-puerta]");
         preloader.classList.add("es-puerta");
-        /* Sin esto el iPhone no muestra el boton hundido al apoyar el dedo. */
-        boton.addEventListener("touchstart", function () {}, { passive: true });
+        /* Hundirlo apenas se apoya el dedo, y soltarlo solo si el toque no
+           termina en un click (dedo corrido). */
+        var soltar = function () { if (!tocado) boton.classList.remove("hundido"); };
+        boton.addEventListener("pointerdown", function () { boton.classList.add("hundido"); });
+        boton.addEventListener("pointercancel", soltar);
+        boton.addEventListener("pointerup", function () { setTimeout(soltar, 400); });
         boton.addEventListener("click", function () {
           if (tocado) return;
           tocado = performance.now();
           boton.classList.add("apretado");
+          document.documentElement.classList.add("con-sonido");
           focusVideo(hero);
           window.AudioBus.setMuted(false);
           /* Darle play DENTRO del toque deja al video habilitado para
