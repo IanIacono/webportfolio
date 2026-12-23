@@ -23,7 +23,6 @@
   /* PANTALLA DE ENTRADA (celular, entrando por el inicio). */
   var hash = (location.hash || "").replace(/^#/, "");
   var enPuerta = isTouch && (!hash || hash === "home");
-  var entrando = false;   /* la primera subida de volumen, mas suave */
 
   function formatTime(seconds) {
     if (!isFinite(seconds) || seconds < 0) seconds = 0;
@@ -202,7 +201,7 @@
     var v = p.value;
     p.cancelScheduledValues(now);
     p.setValueAtTime(v, now);
-    p.linearRampToValueAtTime(to, now + (entrando && to > 0 ? 0.5 : FADE_S));
+    p.linearRampToValueAtTime(to, now + FADE_S);
   }
 
   function clearStop(el) {
@@ -994,9 +993,8 @@
             if (heroControls) heroControls.classList.remove("is-touch");
             preloader.hidden = true;
             document.documentElement.classList.remove("con-puerta");
-            setTimeout(function () { entrando = false; }, 1000);
-          }, 400);
-        }, Math.max(0, tocado + 100 - performance.now()));
+          }, 250);
+        }, Math.max(0, tocado + 250 - performance.now()));
       };
       if (enPuerta) {
         var boton = preloader.querySelector("[data-puerta]");
@@ -1007,9 +1005,6 @@
           if (tocado) return;
           tocado = performance.now();
           boton.classList.add("apretado");
-          /* Para que suene aunque el iPhone este en silencio. */
-          try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
-          entrando = true;
           focusVideo(hero);
           window.AudioBus.setMuted(false);
           /* Darle play DENTRO del toque deja al video habilitado para

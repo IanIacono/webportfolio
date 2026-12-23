@@ -2541,3 +2541,11 @@ Solo cambia la prueba, no el sitio.
 **197. Video nuevo en el proyecto Lumia.**
 La página de Lumia muestra https://youtu.be/NTQ0_ehd5p8 en lugar del
 anterior. La imagen de la grilla y el video del hover no cambiaron.
+
+**198. Prueba (`/prueba/`): botón verde y sin barra en celular.**
+Solo cambia la prueba.
+- Al tocar el botón de entrada se hunde, se pone verde, el parlante pasa a
+  "con sonido" y queda así.
+- En celular y tablet ya no hay barra: queda el botón, y el volumen se
+  maneja con el teléfono. Sin barra no hace falta el motor de audio, así
+  que el sonido sale directo del video, al 100%. En compu sigue la barra.

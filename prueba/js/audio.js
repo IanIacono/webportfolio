@@ -33,6 +33,15 @@
   var sliders = Array.prototype.slice.call(document.querySelectorAll(".audio-control__level"));
   if (!toggles.length || !sliders.length) return;
 
+  /* EN CELULAR Y TABLET, SIN BARRA. El sonido se prende en la pantalla de
+     entrada y el volumen se maneja con los botones del telefono. Sin barra
+     no hace falta el motor de audio (ver js/player.js): el sonido sale
+     directo del video. */
+  var sinBarra = window.matchMedia("(hover: none)").matches ||
+    /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (sinBarra) document.documentElement.classList.add("sin-barra");
+
   var state = { muted: true, volume: 0.8 };
 
   try {
@@ -41,6 +50,9 @@
       state.volume = Math.min(1, Math.max(0.05, saved.volume));
     }
   } catch (e) { /* localStorage no disponible: seguimos con los valores por defecto */ }
+
+  /* Sin barra, el video va siempre al 100%: no habria como subirlo. */
+  if (sinBarra) state.volume = 1;
 
   var listeners = [];
 
@@ -58,6 +70,7 @@
      le interesan a nadie. */
   var persistTimer = null;
   function persist() {
+    if (sinBarra) return;
     if (persistTimer) clearTimeout(persistTimer);
     persistTimer = setTimeout(function () {
       persistTimer = null;
