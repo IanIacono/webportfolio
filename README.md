@@ -2568,3 +2568,11 @@ Lo probado en `/prueba/` (puntos 195 a 199), ahora en el sitio:
 - Entrando por el link directo a un proyecto no hay pantalla de entrada, y
   el botón debajo del reel sigue estando.
 - Compu no cambia. Se borró `/prueba/`.
+
+**201. El reel se calla antes al bajar en celular.**
+- Seguía sonando ya tapado por la barra de arriba. Ahora en celular y tablet
+  se frena cuando se esconde un cuarto del reel (en un iPhone de 390x664,
+  a los 240px de bajar; antes 360px). Al subir retoma solo.
+- Con la página todavía cargando, bajar no lo frenaba (falla que entró con
+  la pantalla de entrada). Ahora el freno se conecta junto con el play.
+- Compu no cambia.

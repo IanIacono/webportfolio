@@ -753,6 +753,9 @@
 
     var playHero = function () {
       if (enPuerta) return;   /* el reel espera detras de la entrada */
+      /* El freno por scroll se conecta junto con el primer play: si esperaba
+         a que terminara de cargar la pagina, bajando antes seguia sonando. */
+      if (heroObserver) heroObserver.observe(heroRoot);
       heroLoad();
       var pr = hero.play();
       if (pr && pr.then) pr.then(function () { paintHeroPlayPause(true); }).catch(function () { paintHeroPlayPause(false); });
@@ -823,16 +826,22 @@
     hero.addEventListener("timeupdate", paintHero);
     hero.addEventListener("durationchange", paintHero);
 
+    /* Cuanto del reel tiene que verse para que siga sonando. En celular se
+       descuenta la barra de arriba (unos 70px), que lo tapa al bajar, y se
+       frena antes: con un cuarto escondido ya se calla. */
+    var enCelular = document.documentElement.classList.contains("sin-barra");
+    var seVe = enCelular ? 0.75 : 0.5;
+
     var heroObserver = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        heroInView = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+        heroInView = entry.isIntersecting && entry.intersectionRatio >= seVe;
         /* Con movimiento reducido no arranca solo, salvo que la persona
            haya entrado tocando el boton de sonido. */
         if (reduceMotion.matches && !document.documentElement.classList.contains("con-sonido")) return;
         if (heroInView && !heroUserPaused) playHero();
         else if (!heroInView) pauseHero();
       });
-    }, { threshold: [0, 0.5] }) : null;
+    }, { threshold: [0, seVe], rootMargin: enCelular ? "-70px 0px 0px 0px" : "0px" }) : null;
 
     /* Se conecta despues del load: si no, el archivo de video compite con
        el texto y las imagenes, y la pagina tarda en verse. */
