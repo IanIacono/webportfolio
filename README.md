@@ -2537,3 +2537,7 @@ Solo cambia la prueba, no el sitio.
   salen los puntitos debajo y se entra apenas esté.
 - El reel arranca medio segundo después del toque, cuando ya se fue la
   pantalla de entrada.
+
+**197. Video nuevo en el proyecto Lumia.**
+La página de Lumia muestra https://youtu.be/NTQ0_ehd5p8 en lugar del
+anterior. La imagen de la grilla y el video del hover no cambiaron.
