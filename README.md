@@ -2557,3 +2557,14 @@ Solo cambia la prueba.
 - Entrando por la pantalla de entrada ya no hay botón de sonido debajo del
   reel. Se deja solo para quien entra por el link directo a un proyecto,
   que no ve esa pantalla.
+
+**200. La pantalla de entrada pasa al sitio (celular y tablet).**
+Lo probado en `/prueba/` (puntos 195 a 199), ahora en el sitio:
+- Al entrar por el inicio aparece el texto de siempre y el botón "Activar
+  sonido de la web". Al tocarlo se hunde, se pone verde y medio segundo
+  después arranca el reel con sonido.
+- Sin barra ni botón de sonido debajo del reel; el volumen va con el
+  teléfono. El sonido sale directo del video, sin motor de audio.
+- Entrando por el link directo a un proyecto no hay pantalla de entrada, y
+  el botón debajo del reel sigue estando.
+- Compu no cambia. Se borró `/prueba/`.

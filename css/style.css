@@ -1181,6 +1181,70 @@ html.sin-barra .player__volume-pop { display: none; }
   .preloader { display: none !important; }
 }
 
+/* PANTALLA DE ENTRADA (celular y tablet, entrando por el inicio). La clase
+   "con-puerta" la pone un script en el <head> de index.html; el resto, el
+   preloader de js/player.js. */
+.puerta__btn {
+  display: none;
+  align-items: center;
+  gap: .75rem;
+  max-width: 100%;
+  padding: 1.1rem 1.5rem;
+  border: 0;
+  border-radius: var(--r-full);
+  background: var(--c-text);
+  color: #0a0910;
+  font-family: inherit;
+  font-size: clamp(.875rem, 4.1vw, 1rem);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 0 32px -4px var(--c-accent);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s ease, background-color .12s ease, box-shadow .12s ease;
+}
+.puerta__btn svg { width: 24px; height: 24px; flex: none; }
+/* Se hunde al apoyar el dedo y queda hundido; al soltar se pone verde y el
+   parlante pasa a "con sonido". Las clases las pone js/player.js: con
+   ":active" el iPhone lo soltaba y lo volvia a hundir. */
+.puerta__btn.hundido,
+.puerta__btn.apretado { transform: scale(.94); }
+.puerta__btn.apretado { background: #3ddc84; box-shadow: 0 0 28px -4px #3ddc84; }
+.puerta__btn .icon-on,
+.puerta__btn.apretado .icon-off { display: none; }
+.puerta__btn.apretado .icon-on { display: block; }
+
+html.con-puerta,
+html.con-puerta body { overflow: hidden; }
+html.con-puerta .site-blur { filter: blur(12px); }
+html.con-puerta .site-blur.is-ready { filter: none; }
+html.con-puerta .preloader {
+  display: flex !important;
+  pointer-events: auto;
+  touch-action: manipulation;
+  background: rgba(6,5,9,.4);
+  transition: opacity .25s ease;
+}
+html.con-puerta .preloader.is-hidden { pointer-events: none; }
+/* Nada se ve hasta que el boton ya funciona (es un instante); ahi salen
+   juntos el texto y el boton. */
+html.con-puerta .preloader > * { visibility: hidden; }
+html.con-puerta .preloader.es-puerta > .preloader__msg,
+html.con-puerta .preloader.es-puerta > .puerta__btn { visibility: visible; }
+html.con-puerta .puerta__btn { display: inline-flex; }
+/* Puntitos debajo del boton: solo si lo tocaron y el reel sigue cargando. */
+html.con-puerta .preloader__dots { order: 3; }
+html.con-puerta .preloader.cargando > .preloader__dots { visibility: visible; }
+/* Con movimiento reducido no hay desenfoque: se oscurece mas el fondo. */
+@media (prefers-reduced-motion: reduce) {
+  html.con-puerta .preloader { background: rgba(6,5,9,.94); transition: none; }
+}
+/* Ya entro con sonido: el boton de abajo del reel sobra. Si alguien entra
+   por el link directo a un proyecto (sin esta pantalla), se deja, porque
+   si no no tendria como prender el sonido. */
+html.con-sonido .hero__audio-row { display: none; }
+
 /* Etiqueta chica debajo del rol de un proyecto, para casos como "todavia
    no se estreno" -- ver project__badge en build.py (project_page). */
 .project__badge {

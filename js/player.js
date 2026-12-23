@@ -20,6 +20,10 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var isTouch = window.matchMedia("(hover: none)").matches;
 
+  /* PANTALLA DE ENTRADA (celular, entrando por el inicio). */
+  var hash = (location.hash || "").replace(/^#/, "");
+  var enPuerta = isTouch && (!hash || hash === "home");
+
   function formatTime(seconds) {
     if (!isFinite(seconds) || seconds < 0) seconds = 0;
     var m = Math.floor(seconds / 60);
@@ -93,7 +97,7 @@
   var audioCtx = null;
   /* elemento -> su control de ganancia (o null si no se pudo enchufar).
      Es un WeakMap para no dejar vivo un <video> que ya no esta. */
-  /* En iPhone y iPad ("sin-barra", lo marca js/audio.js) no se enchufa
+  /* En celular y tablet ("sin-barra", lo marca js/audio.js) no se enchufa
      nada al motor de audio: el sonido sale del propio video, que no frena
      la imagen ni hace tic. */
   var sinMotor = document.documentElement.classList.contains("sin-barra");
@@ -748,6 +752,7 @@
     };
 
     var playHero = function () {
+      if (enPuerta) return;   /* el reel espera detras de la entrada */
       heroLoad();
       var pr = hero.play();
       if (pr && pr.then) pr.then(function () { paintHeroPlayPause(true); }).catch(function () { paintHeroPlayPause(false); });
@@ -821,7 +826,9 @@
     var heroObserver = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         heroInView = entry.isIntersecting && entry.intersectionRatio >= 0.5;
-        if (reduceMotion.matches) return;
+        /* Con movimiento reducido no arranca solo, salvo que la persona
+           haya entrado tocando el boton de sonido. */
+        if (reduceMotion.matches && !document.documentElement.classList.contains("con-sonido")) return;
         if (heroInView && !heroUserPaused) playHero();
         else if (!heroInView) pauseHero();
       });
@@ -927,7 +934,7 @@
       var preloader = document.querySelector("[data-preloader]");
       if (!blurWrap) return;
 
-      if (reduceMotion.matches) {
+      if (reduceMotion.matches && !enPuerta) {
         blurWrap.classList.add("is-ready");
         if (preloader) preloader.hidden = true;
         return;
@@ -953,6 +960,7 @@
       var reveal = function () {
         if (revealed) return;
         revealed = true;
+        if (enPuerta) { listo = true; salir(); return; }
         blurWrap.classList.add("is-ready");
         if (preloader) {
           preloader.classList.add("is-hidden");
@@ -965,6 +973,56 @@
         try { hero.currentTime = 0; } catch (e) {}
         if (!heroUserPaused) playHero();
       };
+
+      /* PANTALLA DE ENTRADA.
+         El boton esta desde el principio, sin esperar al video. El toque es
+         lo que habilita el sonido; si el reel todavia esta cargando, queda
+         "apretado" y se entra apenas este listo. Desde el toque hasta que
+         arranca el reel pasa medio segundo, para que no sea de golpe. */
+      var listo = false, tocado = 0, saliendo = false;
+      var salir = function () {
+        if (saliendo || !tocado || !listo) return;
+        saliendo = true;
+        setTimeout(function () {
+          preloader.classList.remove("cargando");
+          preloader.classList.add("is-hidden");
+          blurWrap.classList.add("is-ready");
+          setTimeout(function () {
+            enPuerta = false;
+            try { hero.currentTime = 0; } catch (e) {}
+            playHero();
+            /* El freno de mas abajo hace asomar los controles del reel. */
+            if (heroControls) heroControls.classList.remove("is-touch");
+            preloader.hidden = true;
+            document.documentElement.classList.remove("con-puerta");
+          }, 250);
+        }, Math.max(0, tocado + 250 - performance.now()));
+      };
+      if (enPuerta) {
+        var boton = preloader.querySelector("[data-puerta]");
+        preloader.classList.add("es-puerta");
+        /* Hundirlo apenas se apoya el dedo, y soltarlo solo si el toque no
+           termina en un click (dedo corrido). */
+        var soltar = function () { if (!tocado) boton.classList.remove("hundido"); };
+        boton.addEventListener("pointerdown", function () { boton.classList.add("hundido"); });
+        boton.addEventListener("pointercancel", soltar);
+        boton.addEventListener("pointerup", function () { setTimeout(soltar, 400); });
+        boton.addEventListener("click", function () {
+          if (tocado) return;
+          tocado = performance.now();
+          boton.classList.add("apretado");
+          document.documentElement.classList.add("con-sonido");
+          focusVideo(hero);
+          window.AudioBus.setMuted(false);
+          /* Darle play DENTRO del toque deja al video habilitado para
+             arrancar despues; se frena enseguida. */
+          var intento = hero.play();
+          hero.pause();
+          if (intento && intento.catch) intento.catch(function () {});
+          if (!listo) preloader.classList.add("cargando");
+          salir();
+        });
+      }
 
       var mark = function () {
         ready++;
@@ -986,7 +1044,7 @@
           v.addEventListener("error", done);
           loadEl(v);
         });
-        window.setTimeout(reveal, 8000);
+        window.setTimeout(reveal, enPuerta ? 4000 : 8000);
       }
     })();
   }

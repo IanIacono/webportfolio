@@ -33,17 +33,16 @@
   var sliders = Array.prototype.slice.call(document.querySelectorAll(".audio-control__level"));
   if (!toggles.length || !sliders.length) return;
 
-  /* IPHONE Y IPAD: SOLO BOTON, SIN BARRA.
-     Apple no deja que una pagina cambie el volumen de un video (se maneja
-     con los botones del telefono). La unica forma de que una barra
-     regulara era pasar el sonido por el motor de audio del navegador
-     (Web Audio), y eso frenaba la imagen al prender el sonido. Asi que
-     ahi el sonido sale directo del video (ver js/player.js) y la barra no
-     se muestra (".sin-barra" en css/style.css). */
-  if (/iP(hone|ad|od)/.test(navigator.userAgent) ||
-      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
-    document.documentElement.classList.add("sin-barra");
-  }
+  /* EN CELULAR Y TABLET, SIN BARRA. El sonido se prende en la pantalla de
+     entrada y el volumen se maneja con los botones del telefono. En iPhone
+     la pagina no puede cambiar el volumen de un video: para que una barra
+     regulara habia que pasar el sonido por el motor de audio del navegador
+     (Web Audio), y eso frenaba la imagen al prenderlo. Sin barra, el sonido
+     sale directo del video (ver js/player.js). */
+  var sinBarra = window.matchMedia("(hover: none)").matches ||
+    /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (sinBarra) document.documentElement.classList.add("sin-barra");
 
   var state = { muted: true, volume: 0.8 };
 
@@ -53,6 +52,9 @@
       state.volume = Math.min(1, Math.max(0.05, saved.volume));
     }
   } catch (e) { /* localStorage no disponible: seguimos con los valores por defecto */ }
+
+  /* Sin barra, el video va siempre al 100%: no habria como subirlo. */
+  if (sinBarra) state.volume = 1;
 
   var listeners = [];
 
@@ -70,6 +72,7 @@
      le interesan a nadie. */
   var persistTimer = null;
   function persist() {
+    if (sinBarra) return;
     if (persistTimer) clearTimeout(persistTimer);
     persistTimer = setTimeout(function () {
       persistTimer = null;
