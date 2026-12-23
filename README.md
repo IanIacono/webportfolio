@@ -2529,3 +2529,11 @@ Falta confirmarlo en un Android de verdad. iPhone y compu no cambian.
   botón "Activar sonido de la web". Al tocarlo arranca el reel desde el
   principio con sonido y la barra regula, también en iPhone. El portfolio
   no cambia su comportamiento. **Falta probarlo en teléfonos reales.**
+
+**196. Prueba (`/prueba/`): el botón de entrada sale de una.**
+Solo cambia la prueba, no el sitio.
+- El texto y el botón aparecen juntos, sin esperar a que cargue el video.
+- Al tocarlo se hunde y se apaga un poco. Si el video todavía no cargó,
+  salen los puntitos debajo y se entra apenas esté.
+- El reel arranca medio segundo después del toque, cuando ya se fue la
+  pantalla de entrada.

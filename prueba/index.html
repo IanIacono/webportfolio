@@ -82,16 +82,29 @@
   <meta name="robots" content="noindex, nofollow">
   <!-- PAGINA DE PRUEBA: copia del sitio con pantalla de entrada. No hay
        links hacia aca. Se borra cuando se decida. -->
+  <!-- Celular entrando por el inicio: se sabe antes de pintar nada, para que
+       el texto y el boton salgan juntos. -->
+  <script>if (matchMedia("(hover: none)").matches && /^(#(home)?)?$/.test(location.hash)) document.documentElement.classList.add("con-puerta");</script>
   <style>
     html.con-puerta, html.con-puerta body { overflow: hidden; }
-    .preloader.con-puerta:not([hidden]) { display: flex !important; touch-action: manipulation; }
-    .preloader.es-puerta { pointer-events: auto; background: rgba(6,5,9,.4); }
-    .preloader.es-puerta .preloader__dots { display: none; }
-    .preloader.es-puerta.is-hidden { pointer-events: none; }
-    .puerta__btn { display: inline-flex; align-items: center; gap: .75rem; max-width: 100%; padding: 1.1rem 1.5rem;
+    html.con-puerta .site-blur { filter: blur(12px); }
+    html.con-puerta .site-blur.is-ready { filter: none; }
+    html.con-puerta .preloader { display: flex !important; pointer-events: auto; touch-action: manipulation; background: rgba(6,5,9,.4); transition: opacity .4s ease; }
+    html.con-puerta .preloader.is-hidden { pointer-events: none; }
+    /* Nada se ve hasta que el boton ya funciona (es un instante); ahi salen juntos. */
+    html.con-puerta .preloader > * { visibility: hidden; }
+    html.con-puerta .preloader.es-puerta > .preloader__msg,
+    html.con-puerta .preloader.es-puerta > .puerta__btn { visibility: visible; }
+    /* Puntitos debajo del boton: solo si lo tocaron y el reel sigue cargando. */
+    html.con-puerta .preloader__dots { order: 3; }
+    html.con-puerta .preloader.cargando > .preloader__dots { visibility: visible; }
+    .puerta__btn { display: none; align-items: center; gap: .75rem; max-width: 100%; padding: 1.1rem 1.5rem;
       border: 0; border-radius: 999px; background: var(--c-text); color: #0a0910; font-family: inherit; font-size: clamp(.875rem, 4.1vw, 1rem); font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer;
-      box-shadow: 0 0 32px -4px var(--c-accent); -webkit-tap-highlight-color: transparent; }
-    .puerta__btn[hidden] { display: none; }
+      box-shadow: 0 0 32px -4px var(--c-accent); -webkit-tap-highlight-color: transparent;
+      transition: transform .12s ease, opacity .12s ease, box-shadow .12s ease; }
+    html.con-puerta .puerta__btn { display: inline-flex; }
+    /* Apretado: se hunde y se apaga un poco. */
+    .puerta__btn:active, .puerta__btn.apretado { transform: scale(.93); opacity: .75; box-shadow: 0 0 12px -4px var(--c-accent); }
     .puerta__btn svg { width: 24px; height: 24px; flex: none; }
   </style>
 </head>
@@ -108,7 +121,7 @@
   <div class="preloader" data-preloader>
     <p class="preloader__msg" data-es="Activá el audio para una mejor experiencia.">Turn the audio on for a better experience.</p>
     <div class="preloader__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-    <button type="button" class="puerta__btn" data-puerta hidden>
+    <button type="button" class="puerta__btn" data-puerta>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5 11 9H8v6h3l5 4V5Z"/><path d="m4 4 16 16"/></svg>
       <span data-es="Activar sonido de la web">Turn on website sound</span>
     </button>

@@ -933,11 +933,6 @@
       var preloader = document.querySelector("[data-preloader]");
       if (!blurWrap) return;
 
-      if (enPuerta) {
-        document.documentElement.classList.add("con-puerta");
-        if (preloader) preloader.classList.add("con-puerta");
-      }
-
       if (reduceMotion.matches && !enPuerta) {
         blurWrap.classList.add("is-ready");
         if (preloader) preloader.hidden = true;
@@ -964,7 +959,7 @@
       var reveal = function () {
         if (revealed) return;
         revealed = true;
-        if (enPuerta) { mostrarPuerta(); return; }
+        if (enPuerta) { listo = true; salir(); return; }
         blurWrap.classList.add("is-ready");
         if (preloader) {
           preloader.classList.add("is-hidden");
@@ -978,29 +973,54 @@
         if (!heroUserPaused) playHero();
       };
 
-      /* El toque en este boton es lo que habilita el sonido: ahi mismo se
-         arranca el motor de audio y recien despues el reel. */
-      var mostrarPuerta = function () {
+      /* PANTALLA DE ENTRADA.
+         El boton esta desde el principio, sin esperar al video. El toque es
+         lo que habilita el sonido; si el reel todavia esta cargando, queda
+         "apretado" y se entra apenas este listo. Desde el toque hasta que
+         arranca el reel pasa medio segundo, para que no sea de golpe. */
+      var listo = false, tocado = 0, saliendo = false;
+      var salir = function () {
+        if (saliendo || !tocado || !listo) return;
+        saliendo = true;
+        setTimeout(function () {
+          preloader.classList.remove("cargando");
+          preloader.classList.add("is-hidden");
+          blurWrap.classList.add("is-ready");
+          setTimeout(function () {
+            enPuerta = false;
+            try { hero.currentTime = 0; } catch (e) {}
+            playHero();
+            /* El freno de mas abajo hace asomar los controles del reel. */
+            if (heroControls) heroControls.classList.remove("is-touch");
+            preloader.hidden = true;
+            document.documentElement.classList.remove("con-puerta");
+            setTimeout(function () { entrando = false; }, 1000);
+          }, 400);
+        }, Math.max(0, tocado + 100 - performance.now()));
+      };
+      if (enPuerta) {
         var boton = preloader.querySelector("[data-puerta]");
-        blurWrap.style.setProperty("--load-ratio", "0.45");
         preloader.classList.add("es-puerta");
-        boton.hidden = false;
+        /* Sin esto el iPhone no muestra el boton hundido al apoyar el dedo. */
+        boton.addEventListener("touchstart", function () {}, { passive: true });
         boton.addEventListener("click", function () {
-          enPuerta = false;
+          if (tocado) return;
+          tocado = performance.now();
+          boton.classList.add("apretado");
           /* Para que suene aunque el iPhone este en silencio. */
           try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
-          try { hero.currentTime = 0; } catch (e) {}
           entrando = true;
-          setTimeout(function () { entrando = false; }, 1000);
           focusVideo(hero);
           window.AudioBus.setMuted(false);
-          playHero();
-          blurWrap.classList.add("is-ready");
-          document.documentElement.classList.remove("con-puerta");
-          preloader.classList.add("is-hidden");
-          setTimeout(function () { preloader.hidden = true; }, 600);
-        }, { once: true });
-      };
+          /* Darle play DENTRO del toque deja al video habilitado para
+             arrancar despues; se frena enseguida. */
+          var intento = hero.play();
+          hero.pause();
+          if (intento && intento.catch) intento.catch(function () {});
+          if (!listo) preloader.classList.add("cargando");
+          salir();
+        });
+      }
 
       var mark = function () {
         ready++;
