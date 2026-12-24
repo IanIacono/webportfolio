@@ -2576,3 +2576,7 @@ Lo probado en `/prueba/` (puntos 195 a 199), ahora en el sitio:
 - Con la página todavía cargando, bajar no lo frenaba (falla que entró con
   la pantalla de entrada). Ahora el freno se conecta junto con el play.
 - Compu no cambia.
+
+**202. El botón de Instagram de Contacto lleva a tu perfil.**
+Abre https://www.instagram.com/ian_sounds/ en otra pestaña; antes volvía al
+inicio.
