@@ -2580,3 +2580,6 @@ Lo probado en `/prueba/` (puntos 195 a 199), ahora en el sitio:
 **202. El botón de Instagram de Contacto lleva a tu perfil.**
 Abre https://www.instagram.com/ian_sounds/ en otra pestaña; antes volvía al
 inicio.
+
+**203. Instagram de Contacto: cambia el perfil.**
+Ahora abre https://www.instagram.com/ian.sounddesign/.
