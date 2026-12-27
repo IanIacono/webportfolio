@@ -2583,3 +2583,8 @@ inicio.
 
 **203. Instagram de Contacto: cambia el perfil.**
 Ahora abre https://www.instagram.com/ian.sounddesign/.
+
+**204. Subtítulo: "postproducción de audio" en lugar de "edición de podcast".**
+En el header y el pie: "Audio Post Production" / "Postproducción de audio".
+La imagen que se ve al compartir el link (assets/img/og.jpg) y la
+descripción para Google no cambiaron.
