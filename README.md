@@ -2603,3 +2603,10 @@ con `#` siguen andando. El sitio se navega igual. Para eso las rutas de
 archivos de `index.html` empiezan con `/`; si sumás una a mano, ponela así
 (`/assets/...`). Proyecto nuevo: su carpeta y su línea en `folders`
 (js/main.js).
+
+**207. Reel nuevo.**
+Dura 2:14 (antes 1:59) y pesa 21,2 MB (antes 26). Va el archivo exportado
+tal cual, sin recomprimir imagen ni audio: recomprimiéndolo quedaba más
+pesado o perdía calidad. Solo se vaciaron los datos escondidos del
+exportado, que incluían rutas de carpetas de la compu. El fondo borroso
+(`reel-bg.mp4`) se rehizo desde el reel nuevo.
