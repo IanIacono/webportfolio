@@ -2588,3 +2588,10 @@ Ahora abre https://www.instagram.com/ian.sounddesign/.
 En el header y el pie: "Audio Post Production" / "Postproducción de audio".
 La imagen que se ve al compartir el link (assets/img/og.jpg) y la
 descripción para Google no cambiaron.
+
+**205. Un link para compartir cada proyecto.**
+`ianiacono.com/lumia/` (y así los 10) muestra en LinkedIn y WhatsApp el
+título y la imagen de ese proyecto, y manda a quien entra al proyecto
+dentro del sitio. Cada uno es una carpeta con un `index.html` chico; las
+imágenes están en `assets/img/share/`. Al sumar un proyecto nuevo hay que
+crear la suya.
