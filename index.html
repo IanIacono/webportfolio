@@ -56,24 +56,24 @@
        pedir ni con un refresh fuerte) -- al cambiarle los colores hacia
        falta esto para que lo trate como un archivo distinto y lo baje
        de nuevo. La proxima vez que se edite el icono, subir este numero. -->
-  <link rel="icon" href="favicon.ico?v=2" sizes="32x32">
-  <link rel="icon" href="assets/img/icon.svg?v=2" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/assets/img/icon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 
   <!-- Las tipografias estan en este mismo sitio: no dependemos de nadie -->
-  <link rel="preload" href="assets/fonts/spacegrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/spacegrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- El video del reel se pide con prioridad desde ya, para que este listo
        lo antes posible -- ya no usa una imagen "poster" de relleno mientras
        carga (ver README): mejor que arranque rapido a que haya algo lindo
        para mostrar mientras se espera. -->
-  <link rel="preload" href="assets/video/reel.mp4" as="video" fetchpriority="high">
+  <link rel="preload" href="/assets/video/reel.mp4" as="video" fetchpriority="high">
 
   <!-- Rutas relativas (sin "/" adelante) a proposito: asi el sitio funciona
        tal cual este en la raiz de un dominio (Vercel, dominio propio) o en
        una subcarpeta (GitHub Pages sirve en usuario.github.io/repo/, no en
        la raiz) sin tener que tocar nada segun donde este colgado. -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
 
   <!-- Sin JavaScript no hay forma de sacar el blur ni la pantalla de
        carga de aca abajo -- sin este escape quedarian puestos para
@@ -82,6 +82,9 @@
   <noscript><style>.site-blur{filter:none!important}[data-preloader]{display:none!important}</style></noscript>
   <!-- Celular entrando por el inicio: se sabe antes de pintar nada, para que
        el texto y el boton de entrada salgan juntos. -->
+  <!-- OJO: las rutas de archivos de esta pagina empiezan con "/". En los
+       proyectos la barra del navegador dice ianiacono.com/lumia/ (ver
+       js/main.js), y una ruta sin "/" se buscaria adentro de esa carpeta. -->
   <script>if (matchMedia("(hover: none)").matches && /^(#(home)?)?$/.test(location.hash)) document.documentElement.classList.add("con-puerta");</script>
 </head>
 
@@ -194,7 +197,7 @@
                real no se nota, y decodificar un segundo video pesado en
                simultaneo con el reel principal es lo que hacia que el fondo
                se viera entrecortado, sobre todo en celular. -->
-          <video src="assets/video/reel-bg.mp4" muted loop playsinline preload="none"
+          <video src="/assets/video/reel-bg.mp4" muted loop playsinline preload="none"
                  tabindex="-1" data-hero-bg></video>
         </div>
 
@@ -223,7 +226,7 @@
 
         <div class="hero__frame">
           <div class="player" data-hero-main>
-            <video class="hero__video" data-src="assets/video/reel.mp4" preload="none" loop playsinline muted
+            <video class="hero__video" data-src="/assets/video/reel.mp4" preload="none" loop playsinline muted
                    width="1280" height="720"
                    aria-label="Sound design demo reel by Ian Iacono"></video>
 
@@ -344,11 +347,11 @@
         <article class="tile reveal" data-delay="0" data-tags="sound">
           <a class="tile__link" href="#thecarboncase" aria-label="View project: The Carbon Case">
             <div class="tile__media">
-              <img class="tile__poster" src="assets/img/the-carbon-case-960.webp"
-                   srcset="assets/img/the-carbon-case-480.webp 480w, assets/img/the-carbon-case-960.webp 960w, assets/img/the-carbon-case.webp 1600w"
+              <img class="tile__poster" src="/assets/img/the-carbon-case-960.webp"
+                   srcset="/assets/img/the-carbon-case-480.webp 480w, /assets/img/the-carbon-case-960.webp 960w, /assets/img/the-carbon-case.webp 1600w"
                    sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 900px) 92vw, 30vw"
                    width="1600" height="1531" alt="The Carbon Case cover: a planted field under a pale blue sky" style="object-position:50% 0%" loading="lazy" decoding="async">
-              <video class="tile__video" data-src="assets/video/thecarboncase-hover.mp4" muted loop playsinline preload="none"
+              <video class="tile__video" data-src="/assets/video/thecarboncase-hover.mp4" muted loop playsinline preload="none"
                      width="1600" height="1531" aria-hidden="true" tabindex="-1" style="object-position:50% 0%"></video>
             </div>
             <div class="tile__meta">
@@ -363,11 +366,11 @@
         <article class="tile reveal" data-delay="1" data-tags="sound">
           <a class="tile__link" href="#lumia" aria-label="View project: Lumia">
             <div class="tile__media">
-              <img class="tile__poster" src="assets/img/lumia-960.webp"
-                   srcset="assets/img/lumia-480.webp 480w, assets/img/lumia-960.webp 960w, assets/img/lumia.webp 1253w"
+              <img class="tile__poster" src="/assets/img/lumia-960.webp"
+                   srcset="/assets/img/lumia-480.webp 480w, /assets/img/lumia-960.webp 960w, /assets/img/lumia.webp 1253w"
                    sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 900px) 92vw, 30vw"
                    width="1253" height="1045" alt="Lumia cover: a geometric figure made of white lines on a black background" loading="lazy" decoding="async">
-              <video class="tile__video" data-src="assets/video/lumia-hover.mp4" muted loop playsinline preload="none"
+              <video class="tile__video" data-src="/assets/video/lumia-hover.mp4" muted loop playsinline preload="none"
                      width="1253" height="1045" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="tile__meta">
@@ -382,11 +385,11 @@
         <article class="tile reveal" data-delay="2" data-tags="sound">
           <a class="tile__link" href="#redbull" aria-label="View project: Red Bull Batallas">
             <div class="tile__media">
-              <img class="tile__poster" src="assets/img/red-bull-batallas-960.webp"
-                   srcset="assets/img/red-bull-batallas-480.webp 480w, assets/img/red-bull-batallas-960.webp 960w, assets/img/red-bull-batallas.webp 1365w"
+              <img class="tile__poster" src="/assets/img/red-bull-batallas-960.webp"
+                   srcset="/assets/img/red-bull-batallas-480.webp 480w, /assets/img/red-bull-batallas-960.webp 960w, /assets/img/red-bull-batallas.webp 1365w"
                    sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 900px) 92vw, 30vw"
                    width="1365" height="768" alt="Red Bull Batallas logo over a moody blue-lit battle venue" loading="lazy" decoding="async">
-              <video class="tile__video" data-src="assets/video/redbull-hover.mp4" muted loop playsinline preload="none"
+              <video class="tile__video" data-src="/assets/video/redbull-hover.mp4" muted loop playsinline preload="none"
                      width="1365" height="768" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="tile__meta">
@@ -410,8 +413,8 @@
              data-tile-flicker
              data-tile-audio="assets/audio/lallamada-hover.mp3">
             <div class="tile__media">
-              <img class="tile__poster" src="assets/img/la-llamada-fatal-960.webp"
-                   srcset="assets/img/la-llamada-fatal-480.webp 480w, assets/img/la-llamada-fatal-960.webp 960w, assets/img/la-llamada-fatal.webp 640w"
+              <img class="tile__poster" src="/assets/img/la-llamada-fatal-960.webp"
+                   srcset="/assets/img/la-llamada-fatal-480.webp 480w, /assets/img/la-llamada-fatal-960.webp 960w, /assets/img/la-llamada-fatal.webp 640w"
                    sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 900px) 92vw, 30vw"
                    width="640" height="640" alt="La Llamada Fatal podcast cover: a red telephone on a dark background" loading="lazy" decoding="async">
               
@@ -428,11 +431,11 @@
         <article class="tile reveal" data-delay="1" data-tags="sound audiovisual">
           <a class="tile__link" href="#ddp" aria-label="View project: Detras del Puesto">
             <div class="tile__media">
-              <img class="tile__poster" src="assets/img/detras-del-puesto-960.webp"
-                   srcset="assets/img/detras-del-puesto-480.webp 480w, assets/img/detras-del-puesto-960.webp 960w, assets/img/detras-del-puesto.webp 822w"
+              <img class="tile__poster" src="/assets/img/detras-del-puesto-960.webp"
+                   srcset="/assets/img/detras-del-puesto-480.webp 480w, /assets/img/detras-del-puesto-960.webp 960w, /assets/img/detras-del-puesto.webp 822w"
                    sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 900px) 92vw, 30vw"
                    width="822" height="640" alt="Detras del Puesto logo in orange on a white background" loading="lazy" decoding="async">
-              <video class="tile__video" data-src="assets/video/ddp-hover.mp4" muted loop playsinline preload="none"
+              <video class="tile__video" data-src="/assets/video/ddp-hover.mp4" muted loop playsinline preload="none"
                      width="822" height="640" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="tile__meta">
@@ -447,11 +450,11 @@
         <article class="tile reveal" data-delay="2" data-tags="sound audiovisual">
           <a class="tile__link" href="#reports" aria-label="View project: Rèport Travel Media">
             <div class="tile__media">
-              <img class="tile__poster" src="assets/img/report-travel-media-960.webp"
-                   srcset="assets/img/report-travel-media-480.webp 480w, assets/img/report-travel-media-960.webp 960w, assets/img/report-travel-media.webp 1252w"
+              <img class="tile__poster" src="/assets/img/report-travel-media-960.webp"
+                   srcset="/assets/img/report-travel-media-480.webp 480w, /assets/img/report-travel-media-960.webp 960w, /assets/img/report-travel-media.webp 1252w"
                    sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 900px) 92vw, 30vw"
                    width="1252" height="1252" alt="Rèport Travel Media logo in black and white on a red background" loading="lazy" decoding="async">
-              <video class="tile__video" data-src="assets/video/reports-hover.mp4" muted loop playsinline preload="none"
+              <video class="tile__video" data-src="/assets/video/reports-hover.mp4" muted loop playsinline preload="none"
                      width="1252" height="1252" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="tile__meta">
@@ -466,11 +469,11 @@
         <article class="tile reveal" data-delay="0" data-tags="sound audiovisual">
           <a class="tile__link" href="#section12" aria-label="View project: Polvora Podcast">
             <div class="tile__media">
-              <img class="tile__poster" src="assets/img/polvora-podcast-960.webp"
-                   srcset="assets/img/polvora-podcast-480.webp 480w, assets/img/polvora-podcast-960.webp 960w, assets/img/polvora-podcast.webp 1920w"
+              <img class="tile__poster" src="/assets/img/polvora-podcast-960.webp"
+                   srcset="/assets/img/polvora-podcast-480.webp 480w, /assets/img/polvora-podcast-960.webp 960w, /assets/img/polvora-podcast.webp 1920w"
                    sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 900px) 92vw, 30vw"
                    width="1920" height="1080" alt="Polvora Podcast logo: the word Polvora in tan serif type on a wine-red background" loading="lazy" decoding="async">
-              <video class="tile__video" data-src="assets/video/section12-hover.mp4" muted loop playsinline preload="none"
+              <video class="tile__video" data-src="/assets/video/section12-hover.mp4" muted loop playsinline preload="none"
                      width="1920" height="1080" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="tile__meta">
@@ -485,11 +488,11 @@
         <article class="tile reveal" data-delay="0" data-tags="audiovisual">
           <a class="tile__link" href="#faiketen" aria-label="View project: Te Lo Aseguro | Analipsis">
             <div class="tile__media">
-              <img class="tile__poster" src="assets/img/te-lo-aseguro-960.webp"
-                   srcset="assets/img/te-lo-aseguro-480.webp 480w, assets/img/te-lo-aseguro-960.webp 960w, assets/img/te-lo-aseguro.webp 1280w"
+              <img class="tile__poster" src="/assets/img/te-lo-aseguro-960.webp"
+                   srcset="/assets/img/te-lo-aseguro-480.webp 480w, /assets/img/te-lo-aseguro-960.webp 960w, /assets/img/te-lo-aseguro.webp 1280w"
                    sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 900px) 92vw, 30vw"
                    width="1280" height="720" alt="Show thumbnail: two hosts next to the title Las cenizas no se apagan" loading="lazy" decoding="async">
-              <video class="tile__video" data-src="assets/video/faiketen-hover.mp4" muted loop playsinline preload="none"
+              <video class="tile__video" data-src="/assets/video/faiketen-hover.mp4" muted loop playsinline preload="none"
                      width="1280" height="720" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="tile__meta">
@@ -504,11 +507,11 @@
         <article class="tile reveal" data-delay="1" data-tags="audiovisual">
           <a class="tile__link" href="#juleriaque" aria-label="View project: Juleriaque">
             <div class="tile__media">
-              <img class="tile__poster" src="assets/img/report-travel-media-2-960.webp"
-                   srcset="assets/img/report-travel-media-2-480.webp 480w, assets/img/report-travel-media-2-960.webp 960w, assets/img/report-travel-media-2.webp 1023w"
+              <img class="tile__poster" src="/assets/img/report-travel-media-2-960.webp"
+                   srcset="/assets/img/report-travel-media-2-480.webp 480w, /assets/img/report-travel-media-2-960.webp 960w, /assets/img/report-travel-media-2.webp 1023w"
                    sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 900px) 92vw, 30vw"
                    width="1023" height="1027" alt="Black title card with the word Juleriaque in white letters" loading="lazy" decoding="async">
-              <video class="tile__video" data-src="assets/video/juleriaque-hover.mp4" muted loop playsinline preload="none"
+              <video class="tile__video" data-src="/assets/video/juleriaque-hover.mp4" muted loop playsinline preload="none"
                      width="1023" height="1027" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="tile__meta">
@@ -523,11 +526,11 @@
         <article class="tile reveal" data-delay="2" data-tags="audiovisual">
           <a class="tile__link" href="#playbook" aria-label="View project: Playbook">
             <div class="tile__media">
-              <img class="tile__poster" src="assets/img/playbook-960.webp"
-                   srcset="assets/img/playbook-480.webp 480w, assets/img/playbook-960.webp 960w, assets/img/playbook.webp 1138w"
+              <img class="tile__poster" src="/assets/img/playbook-960.webp"
+                   srcset="/assets/img/playbook-480.webp 480w, /assets/img/playbook-960.webp 960w, /assets/img/playbook.webp 1138w"
                    sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 900px) 92vw, 30vw"
                    width="1138" height="640" alt="Playbook cover: x Anita y Sebas, black background, marketing para marketers" loading="lazy" decoding="async">
-              <video class="tile__video" data-src="assets/video/playbook-hover.mp4" muted loop playsinline preload="none"
+              <video class="tile__video" data-src="/assets/video/playbook-hover.mp4" muted loop playsinline preload="none"
                      width="1138" height="640" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="tile__meta">
@@ -951,13 +954,13 @@
                Para cambiar el video: reemplaza el .mp4 en assets/video/ y,
                si cambia la imagen, tambien el .webp del poster. -->
           <div class="embed">
-            <video src="assets/video/ddp-logo-audio-branding.mp4" controls playsinline preload="none"
-                   poster="assets/img/ddp-logo-audio-branding.webp"
+            <video src="/assets/video/ddp-logo-audio-branding.mp4" controls playsinline preload="none"
+                   poster="/assets/img/ddp-logo-audio-branding.webp"
                    title="Detras Del Puesto — logo animation and audio branding"></video>
           </div>
           <div class="embed">
-            <video src="assets/video/ddp-cortina-musical.mp4" controls playsinline preload="none"
-                   poster="assets/img/ddp-cortina-musical.webp"
+            <video src="/assets/video/ddp-cortina-musical.mp4" controls playsinline preload="none"
+                   poster="/assets/img/ddp-cortina-musical.webp"
                    title="Detras Del Puesto — musical sting"></video>
           </div>
         </div>
@@ -1304,10 +1307,10 @@
   </div><!-- /.site-blur -->
 
     <!-- Scripts al final para que la pagina se vea antes de cargarlos -->
-  <script src="js/main.js" defer></script>
-  <script src="js/audio.js" defer></script>
-  <script src="js/player.js" defer></script>
-  <script src="js/embed-lazy.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/audio.js" defer></script>
+  <script src="/js/player.js" defer></script>
+  <script src="/js/embed-lazy.js" defer></script>
 
 </body>
 </html>

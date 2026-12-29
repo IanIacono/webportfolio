@@ -21,8 +21,9 @@
   var isTouch = window.matchMedia("(hover: none)").matches;
 
   /* PANTALLA DE ENTRADA (celular, entrando por el inicio). */
-  var hash = (location.hash || "").replace(/^#/, "");
-  var enPuerta = isTouch && (!hash || hash === "home");
+  /* La marca la pone el script del <head>: aca ya no sirve mirar la
+     direccion, porque main.js la cambio. */
+  var enPuerta = document.documentElement.classList.contains("con-puerta");
 
   function formatTime(seconds) {
     if (!isFinite(seconds) || seconds < 0) seconds = 0;

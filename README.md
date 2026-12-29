@@ -2595,3 +2595,11 @@ título y la imagen de ese proyecto, y manda a quien entra al proyecto
 dentro del sitio. Cada uno es una carpeta con un `index.html` chico; las
 imágenes están en `assets/img/share/`. Al sumar un proyecto nuevo hay que
 crear la suya.
+
+**206. La barra del navegador muestra el link de cada proyecto.**
+Al entrar a un proyecto ahora dice `ianiacono.com/lumia/` en vez de
+`ianiacono.com/#lumia`, así que se puede copiar de ahí. Los links viejos
+con `#` siguen andando. El sitio se navega igual. Para eso las rutas de
+archivos de `index.html` empiezan con `/`; si sumás una a mano, ponela así
+(`/assets/...`). Proyecto nuevo: su carpeta y su línea en `folders`
+(js/main.js).

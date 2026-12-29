@@ -51,8 +51,39 @@
     return null;
   }
 
+  /* DIRECCIONES PARA COMPARTIR. Adentro el sitio navega con "#", pero en la
+     barra del navegador cada proyecto se muestra como ianiacono.com/lumia/:
+     es la direccion de su pagina de enlace (la carpeta del mismo nombre),
+     que al abrirla o recargarla manda de vuelta aca. Proyecto nuevo: su
+     linea aca y su carpeta. */
+  var folders = {
+    thecarboncase: "the-carbon-case",
+    lumia: "lumia",
+    redbull: "red-bull-batallas",
+    lallamada: "la-llamada-fatal",
+    ddp: "detras-del-puesto",
+    reports: "report-travel-media",
+    section12: "polvora-podcast",
+    faiketen: "te-lo-aseguro",
+    juleriaque: "juleriaque",
+    playbook: "playbook"
+  };
+  var shownUrl = "";
+
+  /* El "#" si lo hay; si no, el proyecto que dice la carpeta. */
   function currentHash() {
-    return (location.hash || "").replace(/^#/, "").trim();
+    var hash = (location.hash || "").replace(/^#/, "").trim();
+    if (hash) return hash;
+    var folder = location.pathname.replace(/^\/|\/$/g, "");
+    for (var id in folders) if (folders[id] === folder) return id;
+    return "";
+  }
+
+  function paintAddress(hash) {
+    var path = folders[hash] ? "/" + folders[hash] + "/" : "/";
+    var url = path + location.search + (anchors[hash] ? "#" + hash : "");
+    try { history.replaceState(history.state, "", url); } catch (e) {}
+    shownUrl = location.href;
   }
 
   function show(id, scrollTargetId, isFirstLoad) {
@@ -170,18 +201,19 @@
 
   function route(isFirstLoad) {
     var hash = currentHash();
+    var id = anchors[hash] ? anchors[hash].page : (pageById(hash) ? hash : homeId);
 
-    if (!hash) return show(homeId, null, isFirstLoad);
-
-    if (anchors[hash]) return show(anchors[hash].page, anchors[hash].target, isFirstLoad);
-
-    if (pageById(hash)) return show(hash, null, isFirstLoad);
-
-    /* Un # desconocido no rompe nada: se vuelve al inicio */
-    show(homeId, null, isFirstLoad);
+    show(id, anchors[hash] ? anchors[hash].target : null, isFirstLoad);
+    paintAddress(hash);
   }
 
-  window.addEventListener("hashchange", function () { route(false); });
+  function onAddressChange() { if (location.href !== shownUrl) route(false); }
+  window.addEventListener("hashchange", onAddressChange);
+  /* "Atras" y "adelante" no siempre disparan hashchange cuando cambia la
+     carpeta: se escucha tambien popstate. Va con setTimeout para que actue
+     despues de que el navegador haga lo suyo; si hashchange ya lo atendio,
+     onAddressChange no hace nada. */
+  window.addEventListener("popstate", function () { setTimeout(onAddressChange, 0); });
 
 
   /* ======================================================================
@@ -414,7 +446,7 @@
        hardcodear si el sitio termina viviendo en Vercel, GitHub Pages o
        un dominio propio. */
     var contactNext = contactForm.querySelector('input[name="_next"]');
-    if (contactNext) contactNext.value = location.origin + location.pathname + "#contact";
+    if (contactNext) contactNext.value = location.origin + "/#contact";
 
     /* El caso normal: se intercepta el envio y se manda por fetch() al
        endpoint /ajax/ de FormSubmit, que devuelve JSON en vez de
