@@ -2619,3 +2619,7 @@ puede mostrar fuera de YouTube.
 Al publicarlo, YouTube todavía lo daba como no disponible fuera de su
 página. Se ve en el sitio cuando quede Público o No listado y con
 "Permitir inserción"; no hay que tocar el sitio.
+
+**210. Lumia: vuelve el video anterior mientras tanto.**
+Hasta que el nuevo (youtu.be/Fpr1gxT2u0I) se pueda mostrar fuera de
+YouTube. El cartel "Próximo estreno" sigue sin estar.
