@@ -2623,3 +2623,6 @@ página. Se ve en el sitio cuando quede Público o No listado y con
 **210. Lumia: vuelve el video anterior mientras tanto.**
 Hasta que el nuevo (youtu.be/Fpr1gxT2u0I) se pueda mostrar fuera de
 YouTube. El cartel "Próximo estreno" sigue sin estar.
+
+**211. Lumia: queda el video nuevo (youtu.be/Fpr1gxT2u0I).**
+Ya se puede mostrar fuera de YouTube.
