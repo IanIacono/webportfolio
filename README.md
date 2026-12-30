@@ -2614,3 +2614,8 @@ exportado, que incluían rutas de carpetas de la compu. El fondo borroso
 **208. Lumia: se saca el cartel "Próximo estreno".**
 El video queda el mismo: el nuevo (youtu.be/Fpr1gxT2u0I) todavía no se
 puede mostrar fuera de YouTube.
+
+**209. Lumia: video nuevo (youtu.be/Fpr1gxT2u0I).**
+Al publicarlo, YouTube todavía lo daba como no disponible fuera de su
+página. Se ve en el sitio cuando quede Público o No listado y con
+"Permitir inserción"; no hay que tocar el sitio.
