@@ -2610,3 +2610,7 @@ tal cual, sin recomprimir imagen ni audio: recomprimiéndolo quedaba más
 pesado o perdía calidad. Solo se vaciaron los datos escondidos del
 exportado, que incluían rutas de carpetas de la compu. El fondo borroso
 (`reel-bg.mp4`) se rehizo desde el reel nuevo.
+
+**208. Lumia: se saca el cartel "Próximo estreno".**
+El video queda el mismo: el nuevo (youtu.be/Fpr1gxT2u0I) todavía no se
+puede mostrar fuera de YouTube.
