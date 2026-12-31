@@ -2626,3 +2626,8 @@ YouTube. El cartel "Próximo estreno" sigue sin estar.
 
 **211. Lumia: queda el video nuevo (youtu.be/Fpr1gxT2u0I).**
 Ya se puede mostrar fuera de YouTube.
+
+**212. Publicación trabada en GitHub.**
+La publicación del punto 211 quedó colgada desde una falla de GitHub
+Actions y no dejaba cancelarla ni relanzarla. Esta nota genera una
+publicación nueva con el video de Lumia.
